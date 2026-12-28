@@ -1,0 +1,17 @@
+{
+  "id":"./",
+  "name":"Havre-Lumière · Les quatre âges",
+  "short_name":"Havre",
+  "lang":"fr-CA",
+  "description":"De la cabane au royaume, bâtis et gouverne ton archipel.",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#0e252b",
+  "theme_color":"#0e252b",
+  "categories":["games","education"],
+  "icons":[
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
