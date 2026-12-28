@@ -20,6 +20,11 @@
 .grade3,.bar3{display:flex;align-items:center;gap:9px;margin:7px 0}.grade3>b{font:900 36px monospace;color:#f1ae4a;background:#17263e;padding:6px 15px;border-radius:4px}
 .bar3{font-size:13px}.bar3 span{width:74px}.bar3 .meter{flex:1;margin:0}.bar3 b{width:48px;text-align:right}
 @media(prefers-reduced-motion:no-preference){.running .typing .avatar{animation:type3 .46s steps(2) infinite var(--offset)}.running .typing span{animation:bubble3 1.1s ease-in-out infinite alternate var(--offset)}.grade3>b{animation:stamp3 .45s}.bar3 i{animation:fill3 .8s;transform-origin:left}@keyframes type3{50%{transform:translate(1px,2px)}}@keyframes bubble3{to{transform:translateY(-4px)}}@keyframes stamp3{0%{transform:scale(1.8) rotate(18deg);opacity:0}}@keyframes fill3{from{transform:scaleX(0)}}}
+.learn4,.item4{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:6px;width:100%;padding:13px 7px;border-bottom:1px solid #d5d0bf;font-size:14px}
+.learn4 span+span{width:124px;text-align:right;font-size:13px}.learn4 small,.item4 small{display:block;margin-top:4px;font:500 12px/1.4 -apple-system,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.item4{border:1px solid #cac2b4;margin:7px auto;border-radius:4px;padding:12px}.item4 small{grid-column:1/-1}.item4 span{font-size:12px}.take4{background:#e3f4e9;border-color:#22725b}
+.dashboard4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0;background:#19233a;color:white;padding:12px 7px;border-radius:5px;font-size:12px;text-align:center}.dashboard4 b{display:block;color:#98e9c7;font:700 14px monospace;margin-top:4px}
+.coach4{display:flex;align-items:center;gap:12px;background:#e1eee8;border:1px solid #9bbfae;margin:10px 0;width:100%;padding:10px 12px;text-align:left;border-radius:4px}.coach4 span{flex:1;font-size:13px}.coach4 small{display:block;color:#116352;margin-bottom:3px}.coach4 .avatar{width:32px;height:32px}
 </style></head>
 <body><header><nav class=wrap><div class=brand><img alt="" src="./icon-180.png">BUREAU 42 <small>Portfolio Tycoon</small></div><div class=actions><button onclick="calendarView()">Planning</button><button onclick="guide()">Guide</button><button onclick="options()" aria-label="Options et sauvegarde">•••</button></div></nav></header>
 <main class=wrap><div id=top></div><div class=layout><div class=left id=left></div><aside class=right id=right></aside></div><div class=footer><span id=save></span><button onclick="options()">Sauvegarde et installation</button><span id=offline></span></div></main><div id=mobile></div>
@@ -383,6 +388,7 @@ function calc(){
  }
  let tail=pts
  for(let a of g.studies||[])if(a.k)used[a.k]++
+ if(g.awaiting)why.push('Le conseil attend ton plan final.')
  if(g.request!=null)why.push('Réponds au comité.')
  if(g.board.some(x=>x.creep))why.push('Décide du changement de périmètre.')
  if(g.pick.some(id=>g.board.find(x=>x.id===id)?.raw))why.push('Qualifie les demandes avant lancement.')
@@ -458,7 +464,7 @@ function finishTurn(){
  g.estimate=null;g.m++;g.pick=[];g.focus=0;g.temp='';g.forecast=null
  let promote=!g.ended&&!g.win&&aims().every(a=>a[0])
  if(promote){
- if(g.r===9){g.win=true;report.win=true}
+ if(g.r===9){if(g.capstone?.complete){g.win=true;report.win=true}else{g.awaiting=true;report.invite=true}}
  else{
  g.r++;g.points=0;g.start=g.m;g.qualified=0;g.cash+=30;report.promotion=true
  if(g.r===2)g.team.X=1
@@ -468,7 +474,7 @@ function finishTurn(){
  let p=g.board.find(x=>!x.at&&!blocked(x))
  if(p){g.request=p.id;report.lines.push('Le comité demande une décision sur '+p.name+'.')}
  }
- if(promote)safe=copy(g)
+ adaptive4();if(promote&&!g.awaiting)safe=copy(g)
 }
 function saveCareer(){
  try{localStorage.setItem(careerKey,JSON.stringify({g,safe}));$('save').innerText='Carrière enregistrée sur cet appareil'}catch{$('save').innerText='Sauvegarde locale indisponible'}
@@ -485,7 +491,7 @@ function buying(i){
 }
 function tree(sel=-1){
  let v=countSkills()
- let t='<small>Maturité · '+(v/6).toFixed(1).replace('.',',')+' / 5</small>'+track(v,30)+'<p>Investis avec le budget du bureau. Pour valider un rang, réussis ensuite le geste demandé. Les niveaux sont propres au jeu.</p>'
+ let t=b('Mon parcours personnel','mentor4()','full')+'<small>Maturité · '+(v/6).toFixed(1).replace('.',',')+' / 5</small>'+track(v,30)+'<p>Investis avec le budget du bureau. Pour valider un rang, réussis ensuite le geste demandé. Les niveaux sont propres au jeu.</p>'
  let list=skill.map(([name,names,goal,power,ex],i)=>{
  let lv=g.levels[i],active=g.tools[i]>lv,locked=g.r<unlock[i],items=names.split('|')
  let h='<div class="entry"><button class=branch onclick="tree('+(i===sel?-1:i)+')"><span>'+name+'</span><span class=mono>'+(locked?'Palier '+(unlock[i]+1):'▰'.repeat(lv)+'▱'.repeat(5-lv)+' '+lv+'/5')+' '+(i===sel?'−':'+')+'</span></button>'
@@ -545,7 +551,7 @@ function paint(){stop3();enrich();
  let task=g.ended?'Mandat perdu · '+g.ended:g.m===1?'Sélectionne « Lancer », puis 1× pour voir ton équipe travailler. Le plan permet aussi de jouer mois par mois.':g.m===2?'Léa prend le relais automatiquement. Ouvre le plan pour choisir comment accompagner la livraison.':g.r>=4&&!g.levels[5]&&!g.tools[5]?'Investis dans Risques, puis protège une étape exposée pendant une alerte.':g.r===1&&!countSkills()?'Ouvre Piliers et équipe une pratique. Prouve-la pour débloquer ta prochaine promotion.':a>=0?'Panne annoncée · '+themes[a]+'. Protège cet axe ou décale le travail.':tips[g.r]
  let mission=challenge()
  let challengeCard=mission?'<div class="note '+(g.bet?'pos':'')+'"><div class=row><b>Défi · '+mission[0]+'</b>'+btn(g.bet?'Retirer ma promesse':'Promettre +18 k$',"g.bet=!g.bet;paint()",'link',!!g.ended)+'</div>'+mission[1]+' Si tu t’engages et échoues, tu perds 12 points de confiance.</div>':g.contract?'<div class="note alert">Promesse · active une synergie ce mois-ci pour obtenir 18 k$ ou perdre 12 points de confiance.</div>':''
- $('left').innerHTML='<div class=office>'+art(z).replace(/BUREAU [0-9]+ \/ 04/,'SITE '+(z===3?3:z+1)+' · '+g.products.length+' LIVRAISONS')+'<div class=strip><span><b>'+g.points+'/'+targets[g.r]+' pts</b> · Axe '+themes[axis()]+'</span>'+btn('Objectifs ↗','ladder()')+'</div>'+floor3(t)+'</div>'+(g.request!=null?b('Comité · arbitrage demandé','council3()','full accent'):g.board.some(p=>p.creep)?b('⚠ Arbitrer le changement','issue3()','full accent'):'')+'<button class=task onclick="'+(g.ended?'report42()':g.r>=4&&!g.levels[5]&&!g.tools[5]?'tree(5)':g.r===1&&!countSkills()?'tree(2)':a>=0?'planView()':'help42()')+'"><span class=badge>'+ (g.ended?'!':'›')+'</span><div>'+task+'</div></button>'+challengeCard+'<div class=toolbar><h2>Portefeuille</h2>'+btn('Équipe ↗','staffView()','link')+btn('Impacts '+g.products.length,'museum()','link')+'</div><div class=desk>'+g.board.map(ticket42).join('')+'</div><p class=legend>A · analyse　 D · développement'+(g.r>=2?'　 X · architecture':'')+'<br>Chaque flèche représente un changement de mois.</p>'
+ $('left').innerHTML='<div class=office>'+art(z).replace(/BUREAU [0-9]+ \/ 04/,'SITE '+(z===3?3:z+1)+' · '+g.products.length+' LIVRAISONS')+'<div class=strip><span><b>'+g.points+'/'+targets[g.r]+' pts</b> · Axe '+themes[axis()]+'</span>'+btn('Objectifs ↗','ladder()')+'</div>'+floor3(t)+'</div>'+(g.r===9?finalButton4():'')+(g.request!=null?b('Comité · arbitrage demandé','council3()','full accent'):g.board.some(p=>p.creep)?b('⚠ Arbitrer le changement','issue3()','full accent'):'')+'<button class=task onclick="'+(g.ended?'report42()':g.r>=4&&!g.levels[5]&&!g.tools[5]?'tree(5)':g.r===1&&!countSkills()?'tree(2)':a>=0?'planView()':'help42()')+'"><span class=badge>'+ (g.ended?'!':'›')+'</span><div>'+task+'</div></button>'+(g.field&&!g.ended&&!g.win&&!g.awaiting?fieldPanel4():coach4())+challengeCard+'<div class=toolbar><h2>Portefeuille</h2>'+btn('Équipe ↗','staffView()','link')+btn('Impacts '+g.products.length,'museum()','link')+'</div><div class=desk>'+g.board.map(ticket42).join('')+'</div><p class=legend>A · analyse　 D · développement'+(g.r>=2?'　 X · architecture':'')+'<br>Chaque flèche représente un changement de mois.</p>'
  $('right').innerHTML='<div class=paper><div class=section>'+summary42(t)+'<div class=entry mono>'+staffLine(t)+'</div>'+b(g.ended?'Bilan':'Préparer le mois →',g.ended?'report42()':'planView()','full accent')+'</div>'+goalBox()+'<div class=section>'+btn('Piliers · '+countSkills()+'/30','tree()','link')+track(countSkills(),30)+'</div></div>'
  $('mobile').innerHTML=btn('<div class=mono>'+cash(g.cash)+' · '+g.trust+' % · +'+t.pts+' pts</div><div class=tiny>'+staffLine(t)+' ↗</div>','staffView()')+b(g.ended?'Bilan':'Mon plan →',g.ended?'report42()':'planView()','accent')
  saveCareer()
@@ -554,16 +560,17 @@ function summary42(t){return '<div class=kpis>'+[['Budget',cash(g.cash),signed(t
 function tactic(k,v){if(g.ended)return;if(k==='forecast'&&g.forecast!==null)return;g[k]=v;paint();planView()}
 function planView(){
  if(g.ended)return report42()
+ if(g.awaiting)return board4()
  if(g.request!=null)return council3()
  if(g.board.some(p=>p.creep))return issue3()
  let t=calc(),warning=g.board.filter(p=>p.must&&p.due-g.m<p.steps.length-p.at&&!g.pick.includes(p.id)),flag=t.why.concat(warning.map(p=>'Échéance compromise · '+p.name),g.cash+t.delta<0?['Budget négatif !']:[])
  let decisions=['Standard','Accompagner · 5 k$','Protéger · '+cash(6-g.tools[5])]
  let forecast=g.r>=6&&g.forecast===null?'<div class=entry><b>Prévision de dépenses</b><p class=small>Vise ±3 k$ en incluant les salaires, les étapes et les incidents. Une fois annoncée, la prévision est figée pour ce mois. Une prévision précise donne 3 points de confiance, un écart excessif en coûte 5.</p><div class=actions>'+Array.from({length:5},(_,i)=>Math.max(0,Math.round((wage()+g.pick.length*9)/5)*5-20)+i*10).map(n=>b(n+' k$',"tactic('forecast',"+n+")",g.forecast===n?'ok':'')).join('')+'<input aria-label="Prévision libre en milliers de dollars" type=number min=0 max=999 placeholder="k$" style="font-size:16px;width:78px" value="'+(g.forecast??'')+'" id=estimate>'+b('Annoncer',"tactic('forecast',Number($('estimate').value))")+'</div></div>':''
- let h=summary42(t)+'<div class=entry><div class=row><b>'+staffLine(t)+'</b>'+btn('Renforts ↗','staffView()','link')+'</div>'+activeProjects().map(p=>'<p>'+p.name+' · '+roles[p.steps[p.at]]+' · '+cash(3+(p.at?0:p.cost))+'</p>').join('')+'<p class=small>Salaires '+cash(wage())+(g.temp?' · Renfort '+cash(fee()):'')+' · Dotation +'+cash(t.funding)+'</p></div>'
+ let h=summary42(t)+(g.r>=6&&g.forecast===null?btn('Coach · construire ma prévision','teach4(4,true)','link'):'')+'<div class=entry><div class=row><b>'+staffLine(t)+'</b>'+btn('Renforts ↗','staffView()','link')+'</div>'+activeProjects().map(p=>'<p>'+p.name+' · '+roles[p.steps[p.at]]+' · '+cash(3+(p.at?0:p.cost))+'</p>').join('')+'<p class=small>Salaires '+cash(wage())+(g.temp?' · Renfort '+cash(fee()):'')+' · Dotation +'+cash(t.funding)+'</p></div>'
  if(g.bet&&challenge())h+='<div class=note>Promesse · '+challenge()[1]+' Bonus ou pénalité calculé à la clôture.</div>'
  if(g.studies?.length)h+='<div class=note>'+g.studies.length+' étude(s) · '+cash(g.studies.reduce((n,a)=>n+a.cost,0))+' déjà déduits. Ressources réservées · '+g.studies.map(a=>a.k||'PMO').join(', ')+'</div>'
  if(has(4)&&g.r>=6&&g.forecast==null)g.estimate=Math.max(0,t.cost-(g.focus===2?0:10*activeProjects().filter(p=>p.axis===alertAxis()).length))
- if(has(4)&&g.r>=6&&g.forecast==null)h+=b('Adopter la prévision hors panne · '+cash(g.estimate),"tactic('forecast',"+g.estimate+")",'full')
+ if(has(4)&&g.r>=6&&g.forecast==null)h+=b('Adopter la prévision hors panne · '+cash(g.estimate),"g.autoForecast=g.m;tactic('forecast',"+g.estimate+")",'full')
  if(g.m===1)h+='<div class=note>Le lancement coûte 12 k$ et les salaires 8 k$. La dotation couvre 15 k$. Il restera 60 k$ si tu lances les alertes. Les points arrivent à la mise en service.</div>'
  if(g.r>=7&&alertAxis()>=0)h+='<p class=small>À partir de deux produits actifs exposés, tous les gains récurrents de cet axe sont suspendus sans protection.</p>'
  if(g.r>=1&&g.r<=2)h+='<p class=small>Une étape par membre de l’équipe. Un renfort libère une place pour ce mois.</p>'
@@ -586,6 +593,8 @@ function report42(){
  for(let p of l.launch)h+='<div class=entry><small>'+themes[p.axis]+' · en service</small><h3>'+p.name+'　+'+p.gain+' pts</h3><p>'+p.detail+'</p><p class=green>+'+p.tail+' pts par mois pendant 3 mois</p>'+rating3(p)+'</div>'
  h+='<p>Produits déjà en service · +'+l.tail+' pts</p>'+l.lines.map(t=>'<div class=note>'+t+'</div>').join('')
  if(g.m===2)h+='<p>Noé a installé les alertes. Sans adoption, aucun gain. Léa prend le relais au prochain tour.</p>'
+ if(l.invite)h+='<p>Le conseil te confie le mandat final. Ton équipe reste en pause pendant les deux séances.</p>'+finalButton4()
+ h+=feedback4(l)
  if(l.promotion)h+=goalBox()
  let ready=skill.filter((v,i)=>g.tools[i]>g.levels[i]).map(x=>x[2])
  if(ready.length)h+='<div class=note><b>Pratiques à démontrer</b><br>'+ready.join('<br>')+'</div>'
@@ -597,7 +606,7 @@ function museum(){
 }
 function restore42(){g=copy(safe||begin());closeModal();paint()}
 function help42(){
- show('Guide de carrière',b('Comment fonctionne la V3 ?','news3()','full')+art(g.r<3?0:g.r<7?1:3)+'<h2 class=big>Ateliers Rive-Nord</h2><p>'+tips[g.r]+'</p><div class=note>1. Choisis les dossiers sur le bureau.<br>2. Ouvre ton plan et vérifie les métiers disponibles.<br>3. Clôture le mois. Les étapes suivantes sont automatiquement affectées.</div>'+b('Voir mes objectifs','ladder()','full accent')+b('Ouvrir les six piliers','tree()','full')+'<details open><summary>Comment progresser ?</summary><p>Remplis chaque objectif du palier. L’axe prioritaire change tous les trois mois, puis tous les deux. Un même axe peut cumuler alignement et synergie. Le montant sur le bouton inclut les frais de lancement et 3 k$ par étape travaillée.</p><p>Deux mois de suite avec une livraison déclenchent une prime croissante, plafonnée à 8 k$. Dès le palier 4, le comité retire 2 points de confiance par mois, puis 2 de plus par mois après cinq mois au même poste. Chaque livraison rend les frais de lancement plus 5 k$. Une pause coûte 3 k$ et 3 points de confiance. Un retard sur un projet lancé coûte 8 points. Une obligation manquée, un budget négatif ou une confiance sous 35 % entraînent la perte du mandat.</p></details><details><summary>Cycle et principes du portefeuille</summary><p>Le portefeuille regroupe des initiatives au service de la stratégie. Un projet livre un changement, un programme coordonne des projets liés, les opérations réalisent les gains. Le comité fixe les priorités et le gestionnaire arbitre les moyens.</p><p>Initiation, planification, exécution et optimisation se répètent. Surveille le plan et les résultats tout au long du cycle.</p></details>'+b('Options et version classique','menu42()','full'))
+ show('Guide de carrière',b('Mon parcours et mon mentor','mentor4()','full accent')+b('Guide des commandes','news3()','full')+art(g.r<3?0:g.r<7?1:3)+'<h2 class=big>Ateliers Rive-Nord</h2><p>'+tips[g.r]+'</p><div class=note>1. Choisis les dossiers sur le bureau.<br>2. Ouvre ton plan et vérifie les métiers disponibles.<br>3. Clôture le mois. Les étapes suivantes sont automatiquement affectées.</div>'+b('Voir mes objectifs','ladder()','full accent')+b('Ouvrir les six piliers','tree()','full')+'<details open><summary>Comment progresser ?</summary><p>Remplis chaque objectif du palier. L’axe prioritaire change tous les trois mois, puis tous les deux. Un même axe peut cumuler alignement et synergie. Le montant sur le bouton inclut les frais de lancement et 3 k$ par étape travaillée.</p><p>Deux mois de suite avec une livraison déclenchent une prime croissante, plafonnée à 8 k$. Dès le palier 4, le comité retire 2 points de confiance par mois, puis 2 de plus par mois après cinq mois au même poste. Chaque livraison rend les frais de lancement plus 5 k$. Une pause coûte 3 k$ et 3 points de confiance. Un retard sur un projet lancé coûte 8 points. Une obligation manquée, un budget négatif ou une confiance sous 35 % entraînent la perte du mandat.</p></details><details><summary>Cycle et principes du portefeuille</summary><p>Le portefeuille regroupe des initiatives au service de la stratégie. Un projet livre un changement, un programme coordonne des projets liés, les opérations réalisent les gains. Le comité fixe les priorités et le gestionnaire arbitre les moyens.</p><p>Initiation, planification, exécution et optimisation se répètent. Surveille le plan et les résultats tout au long du cycle.</p></details>'+b('Options et version classique','menu42()','full'))
 }
 function menu42(){
  show('Bureau 42 · Carrière','<p>Deux sauvegardes indépendantes sur cet appareil. La version classique conserve tes quatre mandats et son tutoriel.</p>'+b('Revenir au jeu classique',"switch42('classic')",'full')+b('Reprendre au début du palier','ask42(false)','full')+b('Nouvelle carrière','ask42(true)','full')+b(mute?'Activer les sons':'Couper les sons','mute=!mute;fx();menu42()','full')+'<p>Sur iPhone, ouvre dans Safari et utilise Partager → Sur l’écran d’accueil.</p>')
@@ -608,6 +617,7 @@ function ask42(all){
 function switch42(mode){try{localStorage.setItem('bureau42.mode',mode)}catch{}location.reload()}
 let clock=null,pace=0,elapsed=0,busy=false
 function enrich(){
+ init4()
  g.staff??={};g.names??=copy(people)
  g.fac??=[]
  g.renown??=0;g.careerXP??=0
@@ -740,7 +750,7 @@ function end3(t,l){
  if(award){g.cash+=award;l.lines.push('Expérience · prime de '+award+' k$.')}
  let rep=Math.floor(g.renown/20)-Math.floor(lastRep/20)
  if(rep){t.dc+=5;l.lines.push('Réputation · +5 de confiance.')}
- staffUpdate(t,l);g.studies=[]
+ evaluate4(t,l);pay4(t,l);staffUpdate(t,l);g.studies=[]
 }
 function rating3(p){
  if(!p.metrics)return ''
@@ -766,6 +776,7 @@ function controls3(){
 }
 function start3(v){
  if(g.ended)return
+ if(g.awaiting)return board4()
  if(g.request!=null)return council3()
  if(g.board.some(p=>p.creep))return issue3()
  let t=calc()
@@ -782,7 +793,7 @@ function start3(v){
  let speed=pace;stop3()
  next3(true)
  let l=g.log[0]
- if(!g.ended&&!l.promotion&&!l.win&&!l.audit&&!l.launch.length&&!l.lines.length&&g.pick.length&&!calc().why.length&&!challenge()&&alertAxis()<0&&!g.board.some(p=>p.creep))start3(speed)
+ if(!g.ended&&!l.invite&&!l.promotion&&!l.win&&!l.audit&&!l.launch.length&&!l.lines.length&&g.pick.length&&!calc().why.length&&!challenge()&&alertAxis()<0&&!g.board.some(p=>p.creep))start3(speed)
  else if(g.board.some(p=>p.creep)&&!g.ended)issue3()
  else report42()
  },100)
@@ -798,10 +809,10 @@ function floor3(t){
  let on=e.rest!==g.m&&i[e.k]++<t.used[e.k]
  return '<button class="desk3 '+(on?'typing':'')+'" onclick="team3()" style="--offset:'+j*0.13+'s"><span>'+(e.rest===g.m?'Repos':e.f>=80?'Fatigue':on?'● '+e.k:'Libre')+'</span>'+portrait(e.k)+'<i></i><strong>'+(e.alias||n)+' · '+e.lv+'</strong></button>'
  }).join('')
- return '<div id=motion class=floor3>'+chars+'</div><div class=pilot3><div id=runner>'+controls3()+'</div><div class=row>'+btn('Équipe','team3()','link')+btn('Bureau +','officeShop()','link')+btn('Journal ↗','report42()','link')+'<small>'+g.careerXP+' XP · ★ '+g.renown+'</small></div></div>'
+ return '<div id=motion class=floor3>'+chars+'</div><div class=pilot3><div id=runner>'+controls3()+'</div><div class=row>'+btn('Équipe','team3()','link')+btn('Bureau +','officeShop()','link')+btn('Parcours','mentor4()','link')+btn('Journal','report42()','link')+'<small>'+g.careerXP+' XP · ★ '+g.renown+'</small></div></div>'
 }
 function news3(){
- show('Bureau 42 · V3','<h2>Ton équipe garde le cap</h2><p>Les projets actifs continuent automatiquement. Sélectionne une vitesse pour faire avancer le calendrier ou utilise le plan pour clôturer un seul mois. Ouvrir un dossier met le jeu en pause.</p><div class=note>Une livraison, un incident ou un conflit de capacité arrête le temps. Ton équipe conserve le travail prévu. Clique sur « ✓ Affecté » pour suspendre un dossier.</div><p>Consulte Équipe pour former et ménager tes collègues. Bureau + ouvre les investissements. Chaque tranche de 500 XP rapporte 8 k$ et chaque tranche de 20 étoiles donne 5 points de confiance. Dès le palier 4, étudie les demandes incertaines avant de les approuver.</p>'+b('Découvrir mon bureau','closeModal()','full accent'))
+ show('Bureau 42 · Commandes','<h2>Ton équipe garde le cap</h2><p>Les projets actifs continuent automatiquement. Sélectionne une vitesse pour faire avancer le calendrier ou utilise le plan pour clôturer un seul mois. Ouvrir un dossier met le jeu en pause.</p><div class=note>Une livraison, un incident ou un conflit de capacité arrête le temps. Ton équipe conserve le travail prévu. Clique sur « ✓ Affecté » pour suspendre un dossier.</div><p>Consulte Équipe pour former et ménager tes collègues. Bureau + ouvre les investissements. Chaque tranche de 500 XP rapporte 8 k$ et chaque tranche de 20 étoiles donne 5 points de confiance. Dès le palier 4, étudie les demandes incertaines avant de les approuver.</p>'+b('Découvrir mon bureau','closeModal()','full accent'))
 }
 function council3(){
  let p=g.board.find(x=>x.id===g.request)
@@ -819,6 +830,250 @@ function answer3(v){
  g.request=null;closeModal();paint()
 }
 
+const stages4=['À découvrir','Découverte','Compréhension','Application','Autonomie','Transfert réussi']
+const course4=[
+ ['Alignement et arbitrage','Une feuille de route relie les investissements à un résultat. Le coût d’opportunité est le bénéfice auquel tu renonces en mobilisant une équipe ici.','Compare la date de livraison à la priorité future. Un projet qui démarre dans le bon axe peut arriver après le changement de cap.','Livrer un produit aligné, puis réussir dans un autre contexte.','Un portail de commandes rapporte davantage, mais la direction exige d’abord la continuité des expéditions. Réserve la fenêtre industrielle.','Reporter un projet rentable doit avoir une justification stratégique mesurable.'],
+ ['Cadrage et droits de décision','Le sponsor porte le besoin. Le BA clarifie le résultat et le périmètre. L’architecte vérifie la faisabilité. Le PM coordonne la fourchette de coût et de délai. Le comité autorise le lancement.','Une ROM (Rough Order of Magnitude) est une estimation préliminaire en fourchette. Avant de planifier, vérifie le périmètre, le responsable, les dépendances et un coût plausible.','Livrer un dossier étudié ou obligatoire dans les délais.','Un projet douanier obligatoire passe d’abord un contrôle de conformité. Une grille pondérée départage ensuite les projets facultatifs.','Une demande qualifiée n’est pas encore un engagement. Un changement de périmètre exige un arbitrage explicite.'],
+ ['Capacité et aptitudes','La capacité mesure le temps disponible. L’aptitude indique quels travaux l’équipe sait réaliser. La charge se compare métier par métier.','Additionne les étapes du mois par rôle puis regarde celles du mois suivant. Une étape X exige un architecte, même si trois développeurs sont libres.','Faire avancer plusieurs métiers sans pause ni personne épuisée.','Deux intégrations exigent chacune un architecte au même moment. Décaler un départ peut coûter moins cher qu’un recrutement permanent.','Un salarié à 100 % sur plusieurs mois a besoin de relève. Dimensionne l’équipe en tenant compte des opérations.'],
+ ['Sponsor et adoption','Le sponsor finance et défend le résultat. Les utilisateurs réalisent les bénéfices. Leur influence et leur exposition au changement déterminent le plan de communication.','À la dernière étape, décide si une formation justifie le coût. Compare la note du sponsor et les gains trois mois après.','Accompagner une livraison et obtenir au moins 80 % de satisfaction.','Un ERP livré dans les délais reste peu utile si les contremaîtres continuent à saisir les données sur papier.','Une présentation au comité ne remplace pas le soutien de proximité après la mise en service.'],
+ ['Prévisions et bénéfices','Le budget autorisé fixe la référence. Les actuals sont les dépenses constatées (AC). Le reste à dépenser (ETC) est la prévision du travail restant. Le coût final estimé (EAC) vaut AC + ETC.','Le plan mensuel prévoit les sorties du mois avant crédits. Ajoute salaires, travail, lancement, pauses et risques. Un bénéfice est un résultat mesuré après livraison.','Prévoir à ±3 k$ près ou réaliser la cible de bénéfices à trois mois.','Avec 420 k$ dépensés et 240 k$ restants, le coût final prévu est 660 k$. Sur un budget de 600 k$, annonce 60 k$ de dépassement et propose une correction.','Soustraire les crédits de livraison des dépenses masque le coût réel. Une économie de budget ne garantit pas la valeur.'],
+ ['Exposition et opportunités','Une menace peut détruire de la valeur. Une opportunité peut en créer. L’appétit pour le risque indique le niveau accepté pour poursuivre un objectif. La tolérance fixe les limites concrètes.','Regarde les produits déjà en service et les projets qui partagent le fournisseur. Compare le coût de protection à la perte évitée et au coût du report.','Protéger un axe réellement exposé ou terminer une promesse de synergie.','Deux solutions dépendant du même fournisseur peuvent perdre leurs gains simultanément. Un plan de relève commun peut être préférable à deux contrats séparés.','La protection systématique consomme un budget qui aurait pu financer une opportunité.']
+]
+const opens4=[1,3,0,1,0,4]
+function init4(){
+ g.learn??=course4.map(()=>({stage:0,attempts:0,success:0,events:[],miss:0,solo:[],final:false}))
+ for(let [i,o] of g.learn.entries())if(g.r>=opens4[i]&&!o.stage)o.stage=1
+}
+function memo4(i,t){
+ let d=activeProjects(),done=d.filter(p=>p.at+1===p.steps.length),alert=alertAxis()
+ let m=g.m+Math.max(0,...d.map(p=>p.steps.length-1-p.at))
+ return [
+ 'Axe actuel · '+themes[axis()]+' → '+dateAt(m)+' · '+themes[axis(m)]+'. '+(done.length?'Livraisons prévues · '+done.map(p=>p.name).join(', '):'Regarde la date de ta dernière étape.'),
+ g.board.filter(p=>p.must).map(p=>p.name+' · '+(p.due-g.m+1-(p.steps.length-p.at))+' mois de marge.').join(' ')||g.board.filter(p=>p.raw).length+' demande(s) à qualifier. Le cadrage PM consomme D dans ce jeu.',
+ Object.keys(g.team).filter(k=>g.team[k]).map(k=>roles[k]+' · '+t.used[k]+'/'+cap(k)).join('　')+'. '+(roster3().some(([,e])=>e.f>=80)?'Une personne dépasse le seuil de fatigue.':'Vérifie la prochaine étape avant de lancer.'),
+ done.length?done.length+' livraison(s) possible(s). Un accompagnement collectif coûte 5 k$ et ajoute '+done.length*6+' points.':'Aucune livraison ce mois-ci. Évite de payer un accompagnement trop tôt.',
+ 'Salaires '+cash(wage())+' · étapes '+cash(d.length*3)+' · lancements '+cash(d.filter(p=>!p.at).reduce((s,p)=>s+p.cost,0))+'. Ajoute les pauses, renforts, décisions et incidents. Les études sont déjà payées.',
+ alert<0?'Pas d’alerte ce mois-ci. Cherche une opportunité de synergie.':'Alerte '+themes[alert]+' · '+d.filter(p=>p.axis===alert).length+' étape(s) exposée(s), '+g.products.filter(p=>p.axis===alert&&g.m-p.m<=3).length+' produit(s) récent(s).'
+ ][i]
+}
+function coach4(){
+ let i=g.m===1?2:nextLesson4(),o=g.learn[i]
+ return '<button class=coach4 onclick="teach4('+i+')">'+portrait('X')+'<span><small>Mentor · '+skill[i][0]+'</small>'+(g.m===1?'Pourquoi une personne libre ne peut-elle pas toujours aider ?':o.miss?'À retravailler · '+course4[i][3]:course4[i][0])+'</span>↗</button>'
+}
+function nextLesson4(){
+ let t=calc(),a=activeProjects(),soon=a.some(p=>p.at+1===p.steps.length)
+ let weights=[soon?4:0,g.board.some(p=>p.must||p.raw)?5:0,t.why.some(v=>v.includes('étapes'))?12:a.length>1?3:1,soon?5:0,g.r>=6&&g.forecast==null?6:g.m===2?3:0,alertAxis()>=0?8:0]
+ return g.learn.map((o,i)=>[i,o.stage?weights[i]+Math.min(6,o.miss*3)-o.stage+(o.last===g.m-1?-2:0):-99]).sort((a,b)=>b[1]-a[1])[0][0]
+}
+function practiceTip4(i,o){
+ let variants=['deux axes stratégiques','une obligation et un projet précédé d’une étude','deux combinaisons de métiers ou un renfort','deux ensembles d’axes servis','des budgets espacés de 10 k$ ou deux types de bilans','deux axes exposés ou une protection et une synergie']
+ if(o.stage===5)return 'Transfert validé au conseil. Tes prochains résultats restent visibles dans le journal.'
+ if(o.stage===4)return 'Pour passer au niveau 5, fais valider tes deux plans au conseil de direction.'
+ if(o.stage===3)return 'Pour devenir autonome, réussis sans aide sur '+variants[i]+'. Contextes validés · '+Math.min(2,o.solo.length)+'/2.'
+ return 'Le premier bilan ouvre la fiche de compréhension. Réussis une autre mise en situation pour valider l’application.'
+}
+function teach4(i,hint=false){
+ let o=g.learn[i],c=course4[i]
+ if(hint){o.guided=g.m;saveCareer()}
+ let h='<small>'+skill[i][0]+' · '+stages4[o.stage]+'</small><h2 class=big>'+c[0]+'</h2><p>'+c[1]+'</p><div class=note>'+c[2]+'</div><p><b>À démontrer</b> · '+c[3]+'</p>'
+ h+='<p class=small>'+practiceTip4(i,o)+'</p>'
+ if(g.r>=opens4[i])h+=hint||o.guided===g.m?'<div class="note pos">'+memo4(i,calc())+'<p class=small>Ce mois est accompagné pour ce domaine.</p></div>':b('Me guider sur mon plan','teach4('+i+',true)','full')
+ h+='<details><summary>Exemple TI et piège fréquent</summary><p>'+c[4]+'</p><p>'+c[5]+'</p></details><details><summary>Mes décisions · '+o.attempts+'</summary>'+((o.events||[]).map(e=>'<p>'+e+'</p>').join('')||'<p>Encore aucune situation évaluée.</p>')+'</details>'
+ show('Mentor · '+(i+1)+'/6',h+b('Mon parcours','mentor4()','full')+b('Retour au bureau','closeModal()','full accent'))
+}
+function mentor4(){
+ let i=g.field?.i??nextLesson4()
+ show('Mon parcours','<small>Conseil du mois</small><h2>'+course4[i][0]+'</h2><p>'+course4[i][3]+'</p>'+b('Voir la fiche du mentor','teach4('+i+')','full accent')+'<p class=small>Le bureau progresse par investissement. Ton parcours dépend de tes décisions depuis la V4. Les indicateurs mesurent les situations du jeu, sans valeur de certification.</p>'+g.learn.map((o,j)=>'<button class=learn4 onclick="teach4('+j+')"><span><b>'+skill[j][0]+'</b><small>Bureau '+g.levels[j]+'/5 · '+o.success+'/'+o.attempts+' réussites</small></span><span>'+stages4[o.stage]+track(o.stage,5)+'</span></button>').join('')+'<details><summary>Comment progresser ?</summary><p>1 · Découverte au déblocage. 2 · Compréhension après un premier bilan commenté. 3 · Application après une action réussie lors d’un mois suivant. 4 · Autonomie après deux réussites sans conseil personnalisé dans des contextes distincts. 5 · Transfert après validation au conseil final. Le parcours conserve le meilleur niveau démontré.</p></details>'+b('Cycle du portefeuille','cycle4()','full')+b('Maturité du bureau','tree()','full')+finalButton4())
+}
+function cycle4(){
+ show('Du besoin aux bénéfices','<p>Le portefeuille suit un cycle continu. Les quatre étapes se répètent dès que le contexte change.</p>'+[
+ ['Initiation','Définis les objectifs, l’appétit pour le risque et les droits de décision dans la charte. Le sponsor porte le résultat.'],
+ ['Planification','Sélectionne les composantes, estime les capacités et construis une feuille de route qui respecte les dépendances.'],
+ ['Exécution','Autorise les investissements, coordonne les programmes, les projets et les opérations. Le comité tranche les conflits.'],
+ ['Optimisation','Compare les bénéfices réalisés aux hypothèses. Réalloue les fonds ou arrête les initiatives qui ne se justifient plus.'],
+ ['Surveillance et contrôle','À chaque étape, vérifie les dépenses, l’exposition, le soutien des parties prenantes et les écarts par rapport aux objectifs.']
+ ].map(([a,v])=>'<div class=entry><h3>'+a+'</h3><p>'+v+'</p></div>').join('')+b('Mon parcours','mentor4()','full'))
+}
+function evaluate4(t,l,work){
+ let picks=activeProjects(),releases=picks.filter(p=>p.at+1===p.steps.length),audits=g.products.filter(x=>x.metrics&&g.m-x.m===3),danger=picks.some(p=>p.axis===alertAxis())||g.r>=7&&g.products.filter(p=>p.axis===alertAxis()&&g.m-p.m<=3).length>=2
+ let burned=['A','D','X'].some(k=>experts(k).slice(0,t.used[k]).some(([,e])=>e.f>=80))
+ let evidence=[],missed=g.board.some(p=>p.due===g.m&&(p.at||p.must)&&!releases.includes(p))
+ function record(i,ok,key,msg){
+ let o=g.learn[i];if(g.r<opens4[i])return
+ let before=o.stage,assisted=o.guided===g.m
+ o.last=g.m;o.attempts++;o.stage=Math.max(2,o.stage)
+ if(ok){o.success++;o.miss=0
+ if(i===4&&g.autoForecast===g.m)assisted=true
+ if(!assisted&&!o.solo.includes(key))o.solo.push(key)
+ if(o.attempts>=2)o.stage=Math.max(o.stage,3)
+ if(o.solo.length>=2&&o.stage>=3)o.stage=o.final?5:4
+ }else o.miss++
+ let label=(ok?'✓ ':'↺ ')+skill[i][0]+' · '+msg+(before!==o.stage?' → '+stages4[o.stage]:'')
+ o.events.unshift(dateAt(g.m)+' · '+label+(assisted?' (accompagné)':''));o.events=o.events.slice(0,8)
+ evidence.push({i,ok,label,weight:(ok?0:6)+(o.stage!==before?2:0)+Math.min(4,o.miss)})
+ }
+ if(releases.length)record(0,t.proof[0],axis(),t.proof[0]?'Livraison alignée sur '+themes[axis()]+'.':'Aucune livraison sur l’axe '+themes[axis()]+'. Vérifie la priorité à la date de livraison.')
+ if(missed||releases.some(p=>p.must||p.screened)){
+ let valid=releases.find(p=>(p.must||p.study)&&p.due>=g.m)
+ record(1,!!valid&&!missed,valid?.must?'obligation':'étude',missed?'Échéance dépassée. Réserve la capacité avant d’approuver.':valid?valid.name+' · engagement tenu.':'Le cadrage ou la date reste à sécuriser.')
+ }
+ if(g.r&&(picks.length>1||g.board.some(x=>x.at&&!picks.includes(x))))record(2,t.proof[2]&&!burned,Object.keys(t.used).filter(k=>t.used[k]).join('')+Number(!!g.temp),!g.r?'Une étape consomme un poste du bon métier. Cherche deux métiers complémentaires au prochain palier.':burned?'La fatigue menace la qualité. Prévois une rotation.':t.proof[2]?'Plusieurs métiers avancent sans interruption.':'Cherche deux étapes compatibles, sans suspendre un chantier.')
+ if(t.launch.length){
+ let v=Math.min(...t.launch.map(p=>p.metrics[2]))
+ record(3,g.focus===1&&v>=80,t.launch.map(x=>x.axis).join('-'),'Satisfaction minimale '+v+' %. '+(g.focus===1?'Observe les gains à trois mois.':'Compare avec une livraison accompagnée.'))
+ }
+ if(g.r>=6||audits.length){
+ let f=g.r>=6,ok=f?t.hit:audits.every(x=>x.actual>=x.tail*3)
+ record(4,ok,f?'coût'+Math.floor(t.cost/10):'audit'+audits[0].axis,f?'Prévu '+cash(g.forecast)+' · réel '+cash(t.cost)+' · écart '+signed(t.cost-g.forecast)+' k$. '+(ok?'Prévision tenue.':'Revois les postes oubliés.'):'Bénéfices à trois mois · '+audits.reduce((n,x)=>n+x.actual,0)+' pts sur '+audits.reduce((n,x)=>n+x.tail*3,0)+' attendus.')
+ }
+ if(danger||g.focus===2||l.lines.some(x=>x.startsWith('Défi réussi')&&t.launch.some(y=>y.detail.includes('Synergie'))))record(5,danger?t.proof[5]:g.focus!==2,alertAxis(),danger?t.proof[5]?'Exposition couverte sur '+themes[alertAxis()]+'.':'Incident subi. Compare le coût de relève au coût de panne.':g.focus===2?'Protection payée sans exposition.':'Synergie concrétisée.')
+ if(g.m===1)evidence.push({i:2,ok:true,label:'Noé code pendant que Léa reste disponible. La prochaine étape exige son métier. Capacité libre et compétence requise sont deux questions distinctes.'})
+ l.mentor=evidence.sort((a,b)=>b.weight-a.weight)
+}
+function feedback4(l){
+ if(!l.mentor?.length)return ''
+ let row=e=>'<div class="note '+(e.ok?'pos':'')+'">'+e.label+' '+btn('Comprendre ↗','teach4('+e.i+')','link')+'</div>'
+ return '<small>Retour du mentor</small>'+row(l.mentor[0])+(l.mentor.length>1?'<details><summary>Autres observations ('+(l.mentor.length-1)+')</summary>'+l.mentor.slice(1).map(row).join('')+'</details>':'')
+}
+const port4=[
+ ['Socle ERP',750,2,2,17,0],['Douanes',500,1,1,10,2],['Accès usine',450,1,1,9,2],
+ ['Ordres de travail',800,2,1,25,0],['Facturation',650,1,1,22,1],['Catalogue',550,2,0,13,1],
+ ['Suivi des lots',450,1,1,16,0],['Portail clients',500,1,1,19,1],['Cellule robotisée',600,2,2,18,0],
+ ['Rapports carbone',400,1,0,13,2],['Entrepôt mobile',650,2,1,21,0],['Contrats SAV',700,2,1,15,1]]
+const ideas4=['Expédition','Stocks','Atelier','Devis','Service','Qualité','Fournisseurs','Énergie','Pièces']
+function demand4(i){
+ let a=(i+Math.floor(i/5))%3
+ return [ideas4[i%9]+' · Site '+(Math.floor(i/9)+1),200+(i*7%9)*50,1+(i%4===1?1:0),Number(i%3!==0),7+i*11%15,a]
+}
+function fresh4(){return {round:0,on:port4.map(()=>true),take:[],sponsor:-1,cover:false,forecast:'',review:null,turns:0,filter:-1,log:[]}}
+function finalButton4(){
+ return g.r===9||g.win?b(g.capstone?.complete?'Bilan du conseil':'Mandat final · 10 M$','board4()','full accent'):'<p class=small>Mandat final au palier 10 · 12 projets, 45 demandes et 10 M$ à arbitrer.</p>'
+}
+function score4(q){
+ let list=port4.filter((p,i)=>q.on[i]).concat(q.take.map(demand4)),priority=q.round?1:0
+ let sum=k=>list.reduce((a,x)=>a+x[k],0)
+ let total=3600+sum(1)+(q.sponsor>=0?100:0)+(q.cover?200:0)+(q.round?350:0)
+ let x=sum(3),a=sum(2),vc=list.filter(v=>v[5]===priority).reduce((n,v)=>n+v[4],0)
+ let expo=list.filter(v=>v[5]===0).length
+ let sponsorship=q.sponsor===priority
+ let loss=(!q.cover&&expo>=3?expo*6:0)+(sponsorship?0:Math.round(vc/3))
+ let benefit=sum(4)-loss
+ let capX=q.round?8:10
+ let mandate=q.on[1]&&q.on[2]&&(q.on[0]||!(q.on[3]||q.on[4]))&&q.take.length===2
+ let delta=Number(q.forecast)-total
+ let passed=[vc>=45&&benefit>=130,mandate,x<=capX&&a<=14,sponsorship,total<=10000&&q.forecast!==''&&Math.abs(delta)<=50,expo<3||q.cover]
+ let why=[
+ 'Axe '+themes[priority]+' · '+vc+'/45 pts. Valeur nette '+benefit+'/130 pts. Renforce les projets de l’axe sans perdre les gains des autres équipes.',
+ 'Douanes et Accès usine sont obligatoires. Ordres de travail et Facturation dépendent du socle ERP. Sélectionne deux demandes parmi les 45.',
+ 'Charge BA '+a+'/14 · Architecture '+x+'/'+capX+'. Réduis la demande sur le métier saturé.',
+ 'Le responsable de l’axe '+themes[priority]+' doit porter l’adoption. Sans lui, un tiers des gains de cet axe est perdu.',
+ 'AC 3 600 + ETC '+(total-3600)+' = EAC '+total+' k$. '+(total>10000?'Dépassement de '+(total-10000)+' k$. ':'')+'Écart annoncé moins calculé · '+signed(delta)+' k$.',
+ expo+' initiatives industrielles exposées. À partir de trois, la relève est exigée. Sans elle, chacune perd six points.'
+ ]
+ return {a,x,vc,total,benefit,expo,passed,why,priority,capX}
+}
+function alter4(kind,v){
+ let q=g.capstone
+ if(!q||q.complete)return
+ let oldY=$('box').scrollTop
+ if(kind==='on')q.on[v]=!q.on[v]
+ if(kind==='take')q.take=q.take.includes(v)?q.take.filter(x=>x!==v):q.take.length<2?q.take.concat(v):q.take
+ if(kind==='sponsor')q.sponsor=v
+ if(kind==='cover')q.cover=!q.cover
+ if(kind==='filter')q.filter=v
+ if(kind!=='filter')q.review=null
+ if(kind!=='filter')q.forecast=''
+ saveCareer();board4(kind==='take'||kind==='filter'?'intake':kind==='on'?'active':'committee')
+ if(kind==='on'||kind==='sponsor'||kind==='cover')$('box').scrollTop=oldY
+}
+function forecast4(value){
+ let q=g.capstone
+ if(q&&!q.complete){q.forecast=value;q.review=null;saveCareer()}
+}
+function submit4(){
+ let q=g.capstone
+ if(!q||q.complete||q.review||g.ended)return
+ let out=score4(q)
+ q.turns++;q.review=out
+ if(out.passed.every(Boolean)){
+ q.log.push({...out,on:q.on.slice(),take:q.take.slice(),sponsor:q.sponsor,cover:q.cover})
+ if(!q.round){q.round=1;q.forecast='';q.review=null;q.shock=true}
+ else{
+ q.complete=true;g.learn.forEach(o=>{o.final=true;if(o.stage>=4)o.stage=5})
+ g.renown+=10
+ if(g.awaiting){g.win=true;g.awaiting=false;safe=copy(g)}
+ }
+ }
+ saveCareer();paint();board4()
+}
+function board4(page='overview'){
+ if(g.ended)return report42()
+ if(g.r!==9&&!g.win)return mentor4()
+ let q=g.capstone??=fresh4(),s4=score4(q),p=s4.priority
+ saveCareer()
+ if(q.complete){
+ let h='<div class=reward><small>Équipements Boréal · '+q.turns+' passages au comité</small><h2>Plan approuvé</h2><p>+10 réputation · Transfert validé dans les six domaines.</p></div>'+q.log.map((l,i)=>'<div class=entry><b>'+['Plan initial','Plan révisé'][i]+' · '+cash(l.total)+'</b><p>'+l.benefit+' pts nets · '+l.x+' architectes équivalents · '+l.a+' BA équivalents.</p><p>Demandes · '+l.take.map(id=>demand4(id)[0]).join(', ')+'</p><p>Projets reportés · '+port4.filter((_,k)=>!l.on[k]).map(v=>v[0]).join(', ')+'</p></div>').join('')
+ return show('Décision du conseil',h+'<p>'+(g.win?'Carrière terminée. Le mode libre reste ouvert.':'Termine les objectifs de direction pour gagner la carrière.')+' Le niveau 5 personnel exige aussi deux réussites autonomes dans des contextes distincts.</p>'+b('Mon parcours','mentor4()','full')+b('Retour au bureau','closeModal()','full accent'))
+ }
+ let h='<small>Équipements Boréal · séance '+(q.round+1)+'/2</small><h2>'+ (q.round?'Révision en urgence':'Le plan annuel')+'</h2>'
+ if(q.review){
+ let r=q.review
+ return show('Comité · plan à revoir',h+'<p>'+r.passed.filter(Boolean).length+' domaines validés sur 6. Tu peux reprendre ton plan sans perdre ta carrière.</p>'+r.passed.map((ok,i)=>'<div class="note '+(ok?'pos':'alert')+'"><b>'+(ok?'✓ ':'↺ ')+skill[i][0]+'</b>'+(ok?'':'<p>'+r.why[i]+'</p>')+'</div>').join('')+b('Réviser','g.capstone.review=null;board4()','full accent'))
+ }
+ if(q.round)h+='<div class="note alert">Le premier plan est adopté. Deux architectes partent, une migration impose 350 k$ supplémentaires et la priorité passe aux clients. Corrige le plan déjà négocié.</div>'
+ h+='<div class=dashboard4><div>BA<b>'+s4.a+'/14</b></div><div>Archi.<b>'+s4.x+'/'+s4.capX+'</b></div><div>Axe<b>'+s4.vc+'/45</b></div><div>Net<b>'+s4.benefit+'/130</b></div></div><div class=actions>'+['Mandat','Projets','Demandes','Conseil'].map((n,i)=>{let a=['overview','active','intake','committee'][i];return b(n,"board4('"+a+"')",page===a?'ok':'')}).join('')+'</div>'
+ if(page==='overview')h+='<div class=entry><b>Ton mandat · axe '+themes[p]+'</b><p>Tu reprends 12 projets en cours et 45 demandes. Maintiens les obligations, reporte des projets et admets exactement deux demandes. Le plan doit produire 130 points nets dont une cible de 45 points bruts sur l’axe prioritaire.</p><p>Chaque unité de capacité représente un poste disponible sur la période. Respecte les limites BA et architecture séparément.</p><p>Le budget de 10 M$ inclut 3 600 k$ déjà consommés. Un report libère tout le reste à dépenser, jamais les coûts passés. Ce mandat distinct laisse intacts les fonds et les effectifs du bureau.</p></div>'+b('Arbitrer les projets',"board4('active')",'full accent')
+ if(page==='active'){
+ h+='<p>Douanes et Accès sont obligatoires. Maintiens le socle ERP si tu gardes Ordres de travail ou Facturation.</p>'+port4.map((v,i)=>row4(v,i,q.on[i],'on')).join('')+b('Choisir deux demandes',"board4('intake')",'full accent')
+ }
+ if(page==='intake'){
+ let order=Array.from({length:45},(_,i)=>i).filter(i=>q.filter<0||demand4(i)[5]===q.filter||q.take.includes(i))
+ let weight=i=>{let v=demand4(i);return v[4]*(v[5]===p?1.5:1)/(v[1]/100+v[2]+2*v[3])}
+ order.sort((a,b)=>Number(q.take.includes(b))-Number(q.take.includes(a))||weight(b)-weight(a))
+ h+='<p>'+q.take.length+'/2 retenues · 45 demandes. Classement indicatif selon la valeur, majorée de 50 % sur l’axe prioritaire, divisée par le coût en centaines de k$ + BA + 2 × architectes.</p><div class=actions>'+['Toutes',...themes].map((v,i)=>b(v,"alter4('filter',"+(i-1)+")",q.filter===i-1?'ok':'')).join('')+'</div>'+b('Préparer le conseil',"board4('committee')",'full accent')+order.map(i=>row4(demand4(i),i,q.take.includes(i),'take')).join('')
+ }
+ if(page==='committee'){
+ let sum=arr=>arr.reduce((n,x)=>n+x[1],0)
+ h+='<div class=entry><b>Responsable de l’adoption · 100 k$</b><p>Sans le soutien du métier prioritaire, un tiers de ses gains est perdu.</p><div class=actions>'+themes.map((n,i)=>b(n,"alter4('sponsor',"+i+")",q.sponsor===i?'ok':'')).join('')+'</div></div><p>'+s4.expo+' initiatives usine chez un fournisseur unique. Dès trois, la relève est obligatoire. Une panne coûte 6 pts par initiative.</p>'+b(q.cover?'✓ Relève réservée · 200 k$':'Réserver la relève · 200 k$',"alter4('cover',0)",q.cover?'ok':'')+line('Dépenses réelles',cash(3600))+line('Reste des projets',cash(sum(port4.filter((v,i)=>q.on[i]))))+line('Nouvelles demandes',cash(sum(q.take.map(demand4))))+line('Adoption, relève et migration',cash((q.sponsor>=0?100:0)+(q.cover?200:0)+(q.round?350:0)))+'<p>Coût final prévu (EAC) en k$ · plafond 10 000, tolérance ±50.</p><input type=number inputmode=numeric min=0 id=amount4 aria-label="Coût final prévu en k$" placeholder="k$" value="'+(q.forecast===''?'':Number(q.forecast))+'" oninput="forecast4(this.value)" style="width:100%;font-size:18px;padding:12px">'+b('Présenter mon plan','submit4()','full accent')
+ }
+ show('Conseil de direction',h,true)
+}
+function row4(v,i,on,kind){
+ return '<button class="item4 '+(on?'take4':'')+'" onclick="alter4(\''+kind+'\','+i+')" '+(!on&&kind==='take'&&g.capstone.take.length===2?'disabled':'')+'><b>'+v[0]+'</b><span>'+(on?'✓ Retenu':kind==='on'?'Reporté':'+ Ajouter')+'</span><small>'+themes[v[5]]+' · '+v[1]+' k$ · '+v[2]+' BA · '+v[3]+' X · '+v[4]+' pts</small></button>'
+}
+
+const field4=[
+ ['Fenêtre stratégique','La direction ouvre une fenêtre de financement. Livre dans l’axe en vigueur à la date de mise en service.'],
+ ['Revue de conformité','Le comité vérifie le cadrage. Livre à temps un dossier étudié ou obligatoire sans manquer d’engagement.'],
+ ['Goulot de capacité','Les équipes demandent une réorganisation. Mobilise deux métiers sans pause ni épuisement.'],
+ ['Résistance en atelier','Les utilisateurs hésitent. Accompagne une livraison pour atteindre 80 % de satisfaction minimum.'],
+ ['Point financier','La direction demande une prévision précise à 3 k$ près, hors crédits.'],
+ ['Continuité TI','Une interruption est annoncée. Protège au moins une étape ou un service réellement exposé.']
+]
+function adaptive4(){
+ if(g.ended||g.win||g.awaiting||g.field||g.m<3||g.m<(g.nextField||3)||g.request!=null)return
+ let eligible=[g.r>=1,g.r>=3&&g.board.some(p=>p.must||p.raw||p.study),g.r>=1,g.r>=1,g.r>=6,g.r>=4&&alertAxis()>=0&&g.board.some(p=>p.axis===alertAxis()&&!blocked(p))]
+ let weights=g.learn.map((o,i)=>eligible[i]?Math.min(5,o.miss)*3+(5-o.stage)+(i===g.previousField?-4:0)+(i===5?1:0): -100)
+ let i=weights.indexOf(Math.max(...weights))
+ if(!eligible[i])return
+ g.field={i,until:g.m+(i===5||i===4?0:i===2?1:2)}
+}
+function fieldPanel4(){
+ let f=g.field
+ if(!f||g.win||g.ended||g.awaiting)return ''
+ let c=field4[f.i]
+ return '<div class="note pos"><div class=row><b>'+c[0]+'</b>'+btn('Aide ↗','teach4('+f.i+',true)','link')+'</div>'+c[1]+'<p class=small>Mission facultative · avant fin '+dateAt(f.until)+' · +6 k$</p></div>'
+}
+function pay4(t,l){
+ const f=g.field
+ if(!f)return
+ let success=l.mentor.some(x=>x.i===f.i&&x.ok)&&(f.i!==5||t.proof[5])
+ if(!success&&g.m<f.until)return
+ if(success){g.cash+=6;l.lines.push('Mission réussie · '+field4[f.i][0]+' · prime +6 k$.')}
+ else l.lines.push('Mission non réalisée · '+field4[f.i][0]+'. Consulte Parcours pour revoir la méthode.')
+ g.previousField=f.i;g.field=null;g.nextField=g.m+2
+}
+
 function boot42(){
  let classic=false
  try{classic=localStorage.getItem('bureau42.mode')==='classic'}catch{}
@@ -827,9 +1082,13 @@ function boot42(){
  paint()
  if(g.ended)report42()
  else if(g.m>1&&!g.v3){g.v3=true;saveCareer();news3()}
+ else if(g.started&&!g.v4||g.m>1&&!g.v4){
+ g.v4=true;saveCareer()
+ show('Bureau 42 · V4','<h2>Ton mentor rejoint le bureau</h2><p>Tes projets, tes outils et ton équipe sont conservés. Ta progression personnelle commence avec les décisions prises à partir de maintenant.</p><p>Après une clôture, le mentor explique tes résultats. Le bouton Parcours compare tes acquis à la maturité du bureau. Au palier 10, le conseil te confie deux arbitrages à 10 M$.</p>'+b('Reprendre ma carrière','closeModal()','full accent')+b('Voir mon parcours','mentor4()','full'))
+ }
  else if(g.m===1&&!g.started){
- g.started=true;g.v3=true;saveCareer()
- show('Bureau 42 · Tycoon V3',art(0)+'<div class=entry><small>01 / 10　·　Chef de projet junior</small><h2 class=big>Ton premier contrat</h2><p>Les pièces manquent à l’entrepôt. Noé peut installer des alertes ce mois-ci. Léa formera les équipes le mois suivant.</p></div><div class=entry><b>Le défi · 10 points de valeur</b><p>Tu commences avec 65 k$. Après ta première livraison, tu pourras recruter et investir dans deux des six piliers.</p></div>'+b('Commencer le tutoriel →','closeModal()','full accent')+b('Reprendre la version classique',"switch42('classic')",'full'))
+ g.started=true;g.v3=true;g.v4=true;saveCareer()
+ show('Bureau 42 · Tycoon V4',art(0)+'<div class=entry><small>01 / 10　·　Chef de projet junior</small><h2 class=big>Ton premier contrat</h2><p>Les pièces manquent à l’entrepôt. Noé peut installer des alertes ce mois-ci. Léa formera les équipes le mois suivant.</p></div><div class=entry><b>Le défi · 10 points de valeur</b><p>Tu commences avec 65 k$. Après ta première livraison, tu pourras recruter et investir dans deux des six piliers.</p></div>'+b('Commencer le tutoriel →','closeModal()','full accent')+b('Reprendre la version classique',"switch42('classic')",'full'))
  }
 }
 boot42()
