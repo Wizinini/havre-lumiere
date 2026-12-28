@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182038"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bureau 42"><meta name="bureau42-game" content="1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>Bureau 42 · Portfolio Tycoon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeadd;color:#19233a;font:15px/1.42 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--ink:#182038;--green:#0e7264;--red:#af3d26;--paper:#fffdf4;--line:#c9c5b7;--orange:#ff814c;font-variant-numeric:tabular-nums;padding-bottom:max(32px,env(safe-area-inset-bottom))}button,select{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;font-weight:650;touch-action:manipulation}button:hover:not(:disabled){filter:brightness(.93)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4884ec;outline-offset:2px}button:disabled{opacity:.52;cursor:default}header{background:var(--ink);color:#fff9e7;padding-top:env(safe-area-inset-top);border-bottom:4px solid #ff814c}.wrap{max-width:1250px;padding:0 25px;margin:auto}.row,nav,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.row{flex-wrap:wrap}.actions{justify-content:start;flex-wrap:wrap;gap:8px}nav{height:65px}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand img{width:46px;image-rendering:pixelated;margin-left:-7px}.brand small{font-size:11px;color:#f1bf8f;letter-spacing:1.6px}small,.mono,.badge,.phase,.kpi strong,.btn,.logo,.date,.tag{font:700 12px/1.4 'SFMono-Regular',Consolas,'Liberation Mono',monospace}small,.tag{letter-spacing:1.25px;text-transform:uppercase}nav button{font-size:14px;padding:10px;color:#f5eedb}h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.9px}h1{font-size:26px}h2{font-size:23px}h3{font-size:16px}p{margin:8px 0;color:#495060;line-height:1.5}.dim{color:#636673}.green{color:var(--green)}.red{color:var(--red)}.title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 16px}.title small{color:#5e6061}.title h1{margin-top:4px}.date{font-size:16px}.timeline{display:flex;gap:4px;margin-top:6px}.timeline i{background:#c5c2b8;width:25px;height:6px}.timeline .past{background:#218477}.timeline .now{background:#f27541}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:21px}.paper,.office,dialog{background:var(--paper);border:2px solid var(--ink);box-shadow:3px 4px 0 #182038;overflow:hidden;border-radius:6px}.office{position:relative}.art{position:relative;aspect-ratio:5.06;overflow:hidden;background:#203856}.art img{position:absolute;width:100%;height:auto;top:0;image-rendering:pixelated}.office .strip{background:#19233a;color:#f8efd8;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.strip button{color:#ffd18e;white-space:nowrap}.strip b{color:#8ee3c3}.office .lamp{position:absolute;bottom:9px;right:10px;background:#172135e8;color:white;padding:5px 9px;font-size:11px;letter-spacing:.8px}.lamp:before{content:'';display:inline-block;width:7px;height:7px;background:#9ef1bb;margin-right:7px;animation:pulse 1.6s steps(2) infinite}@keyframes pulse{50%{opacity:.45}}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:23px 0 10px;gap:10px}.filters{display:flex;gap:12px}.filters button{font-size:13px;color:#525768;border-bottom:3px solid transparent;padding:5px 0}.filters button.on{color:var(--ink);border-color:#e56834}.desk{display:grid;gap:10px}.ticket{background:var(--paper);border:1px solid #c2beaf;border-left:5px solid #a5a59e;border-radius:3px;display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 16px;gap:9px;align-items:center}.ticket.picked{border-color:#157869;background:#ecf8ec;box-shadow:1px 2px 0 #47776a}.ticket.required{border-left-color:#d5582c}.ticket.paused{border-left-color:#dd9736}.ticket.done{border-left-color:#1c8874}.ticket h3 button{font-size:17px;text-align:left;font-weight:750;letter-spacing:-.25px}.ticket h3 button:hover{text-decoration:underline}.ticket p{font-size:13px;margin:4px 0 7px}.ticket .tag{font-size:10px;letter-spacing:1px}.ticket .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}.phase{font-size:11px;display:inline-block;padding:4px 6px;background:#e7e6df;color:#575d69;border-radius:3px}.phase.focus{background:#222e4c;color:white}.phase.clear{background:#d3ebd9;color:#1b6757}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.flow i{font-size:11px;color:#85878b}.btn{padding:11px 13px;display:inline-block;background:#faf7ed;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);font-size:13px;box-shadow:0 2px 0 var(--ink);text-align:center}.btn:active:not(:disabled){transform:translateY(2px);box-shadow:none}.btn.accent{background:var(--orange)}.btn.ok{background:#156f63;color:white}.btn.dark{background:#212e49;color:white}.btn.full{width:100%;font-size:15px;padding:13px}.btn.subtle{box-shadow:none;border-color:#b9b7aa}.link{font-size:13px;text-decoration:underline;text-underline-offset:3px}.right{position:sticky;top:12px}.section{padding:17px 18px;border-bottom:1px solid var(--line)}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.kpi small{font-size:10px;letter-spacing:.7px}.kpi strong{font-size:20px;display:block;letter-spacing:-1px}.kpi span{display:block;font-size:12px;margin-top:2px}.meter{height:7px;display:flex;background:#e4e1d7;overflow:hidden;margin-top:9px}.meter i{display:block;height:100%;background:#1f8a72;transition:width .35s}.meter em{display:block;background:repeating-linear-gradient(-45deg,#e69956 0,#e69956 3px,#ffc790 3px,#ffc790 6px)}.people{display:flex;align-items:center;gap:9px;font-size:14px;padding:7px 0}.people b{font-size:13px}.people .slots{margin-left:auto;display:flex;gap:4px}.slots i{display:inline-block;width:15px;height:15px;background:white;border:1.5px solid #73756e}.slots .busy{background:#147868;border-color:#12594f}.slots .over{background:#d95434;border-color:#a0391e}.avatar{width:32px;height:32px;image-rendering:pixelated;border-radius:3px}.small{font-size:13px}.note{padding:11px 13px;border:1px solid #dcbd88;background:#fff0cb;font-size:13px;color:#694113;border-radius:3px;margin:10px 0}.note.alert{border-color:#dba48d;color:#8e331e;background:#ffebe3}.note.pos{background:#e2f3e9;color:#0f6150;border-color:#91bc9c}.task{display:flex;align-items:center;gap:11px;margin-top:15px;width:100%;text-align:left;background:#fff0c9;border:1px solid #be8a48;border-radius:4px;padding:12px;box-shadow:0 2px #c5ac7d}.task .badge{font-size:22px;color:#944322}.task div{flex:1}.task span{display:block;font-weight:400;font-size:13px}.task.resolved{background:#dff1e8;border-color:#93b7a3;box-shadow:none}.asideTitle{font-family:Georgia,serif;font-size:20px}.footer{font-size:12px;margin:23px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:#5b6066}.legend{font-size:12px;margin:12px 0;line-height:1.5}.empty{padding:28px;text-align:center;border:1px dashed #a9a592}dialog{padding:0;color:var(--ink);width:min(590px,96vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain}dialog.wide{width:min(850px,96vw)}dialog::backdrop{background:#11192fd6;backdrop-filter:blur(3px)}dialog .bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2;background:#182038;color:#fffaed;padding:13px 20px}dialog h2{font-size:20px;letter-spacing:-.4px}dialog .bar button{font-size:20px;min-width:36px;min-height:36px}.body{padding:21px}dialog .actions{margin:13px 0 5px}dialog p{font-size:15px}dialog .btn.full{margin-top:11px}.big{font-size:30px;letter-spacing:-1px;line-height:1.15}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry p{margin:3px 0}details{padding:11px 0;border-bottom:1px solid #d1cdbf}summary{cursor:pointer;font-weight:750}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick{padding:14px;text-align:left;background:#fff;border:1.5px solid #b9b6a9;width:100%;border-radius:4px;margin-top:10px}.pick:hover,.pick.chosen{border-color:#0a7464;background:#e7f6ed}.pick small{color:#586072}.pick p{font-size:14px;font-weight:400;margin-bottom:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:#555e6b}.footline{display:flex;align-items:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}#mobile{display:none}.pop{animation:in .2s ease-out}@keyframes in{from{transform:translateY(5px);opacity:0}}
+@media(max-width:970px){.layout{grid-template-columns:minmax(0,1fr) 303px;gap:13px}.wrap{padding:0 14px}.section{padding:13px}.brand small{display:none}.ticket{padding:11px}.ticket h3 button{font-size:15px}.kpi strong{font-size:17px}.ticket .tag{font-size:10px}.ticket p{font-size:12px}.art{aspect-ratio:4.16}.art img{width:122%;left:-11%}}
+@media(max-width:760px){body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.layout{display:flex;flex-direction:column}.left,.right{width:100%}.right{position:static}.wrap{padding:0 11px}nav{height:58px;gap:4px}.brand{font-size:17px;gap:3px}.brand img{width:37px}nav button{padding:8px 5px;font-size:12px;min-height:44px}nav .actions{gap:2px}.title{margin:14px 0 11px}.title small{font-size:9px;letter-spacing:.6px}h1{font-size:20px}.date{font-size:13px}.timeline i{width:14px;height:5px}.office .strip{font-size:12px;padding:9px;gap:6px}.strip button{font-size:12px}.art{aspect-ratio:3.34}.art img{width:152%;left:-23%}.toolbar{margin:15px 0 8px}.filters{gap:10px}.filters button{min-height:39px;font-size:12px}.toolbar h2{font-size:18px}.ticket{display:block;padding:13px}.ticket .flow{margin:7px 0 4px}.ticket .meta{gap:9px}.ticket h3 button{font-size:17px}.ticket p{font-size:13px}.ticket .rowMobile{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:10px}.btn{min-height:43px}.paper,.office{box-shadow:2px 3px 0 #182038}.task{margin-top:11px}.pair{grid-template-columns:1fr}.kpi strong{font-size:20px}.body{padding:16px}dialog .bar{padding:9px 12px}dialog .bar button{min-height:44px;min-width:44px}dialog h2{font-size:19px}#mobile{position:fixed;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;bottom:0;left:0;right:0;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:#182038;color:#fffbeb;box-shadow:0 -3px 16px #1112}#mobile .btn{font-size:13px}#mobile .mono{font-size:12px}#mobile .tiny{font-size:11px;color:#f0d5b8}#mobile button{text-align:left}.footer{padding-bottom:12px}.noMobile{display:none}.link{min-height:37px}.big{font-size:25px}.right .section{padding:17px}.office .lamp{font-size:10px}body:has(dialog[open]){overflow:hidden}}
+@media(min-width:761px){.rowMobile{text-align:right}.rowMobile .link{display:block;margin:9px auto 0}.onlyMobile{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><header><nav class=wrap><div class=brand><img alt="" src="./icon-180.png">BUREAU 42 <small>Portfolio Tycoon</small></div><div class=actions><button onclick="calendarView()">Planning</button><button onclick="guide()">Guide</button><button onclick="options()" aria-label="Options et sauvegarde">•••</button></div></nav></header>
+<main class=wrap><div id=top></div><div class=layout><div class=left id=left></div><aside class=right id=right></aside></div><div class=footer><span id=save></span><button onclick="options()">Sauvegarde et installation</button><span id=offline></span></div></main><div id=mobile></div>
+<dialog id=box><div class=bar><h2 id=caption></h2><button aria-label="Fermer" onclick="closeModal()">×</button></div><div id=inside class=body></div></dialog>
+<script>
+const chapters=[
+['Les premiers contrats','Chef de projet','Ateliers Rive-Nord',155,105,'L’usine perd des heures à ressaisir les commandes. Fais adopter des outils qui rendront du temps aux équipes.'],
+['Le virage industriel','Responsable de portefeuille','Groupe Albion',204,135,'La douane impose un délai ferme. Les projets de croissance dépendent maintenant de ton socle de données.'],
+['Sous tension','Directeur TI','Nordacier',248,155,'Deux sites, un seul architecte. Les pannes touchent plusieurs produits à la fois. Protège la continuité.'],
+['Le grand arbitrage','DSI','Orion Mobilité',302,186,'Le comité exige la traçabilité ET une transformation industrielle. Il faudra tenir les deux engagements sans perdre la confiance des usines.']]
+const roles={A:'Analyse',D:'Développement',X:'Architecture'},crew={A:'Léa',D:'Noé',X:'Sam'},task={A:'Cadrage',D:'Réalisation',X:'Architecture',AD:'Pilote',AX:'Conception',DX:'Intégration',DD:'Production',AA:'Déploiement'}
+const catalog=[
+[
+['Commandes express','A D A',15,14,4,'Ventes','Les vendeurs recopient toutes les commandes. La dernière étape forme les utilisateurs.'],
+['Alertes de stock','D A',9,8,3,'Entrepôt','Une alerte simple évite les ruptures dès son adoption.'],
+['Kiosques en usine','A D D A',26,22,6,'Production','Gros gain potentiel. Deux mois de développement avant le déploiement.'],
+['Rapport de direction','A A',11,5,4,'Direction','La direction veut des chiffres fiables. Bonus de confiance supplémentaire.',1,'vip'],
+['Portail fournisseurs','D AD A',17,13,6,'Achats','Le pilote mobilise les deux compétences au même moment.',2],
+['Étiquettes mobiles','D A',12,11,6,'Expédition','Une solution rapide à livrer en fin de mandat.',3]
+],[
+['Déclaration douanière','A DX A',18,3,4,'Conformité','Obligation. Le comité exige une mise en service au mois 4, même avec un rendement faible.',1,'must'],
+['Référentiel produits','X D A',17,9,4,'Données','Le catalogue partagé débloque les deux systèmes qui en dépendent.'],
+['Prix en temps réel','D A',10,23,6,'Ventes','Les commerciaux veulent connaître le prix exact avant de promettre une livraison.',1,'',1],
+['Aide à la production','D A',13,12,3,'Usine','Une première livraison peut financer la crédibilité du programme.'],
+['Prévision de stock','A D',9,20,6,'Logistique','Une seule source de données est nécessaire.',2,'',1],
+['Audit interne','X A',13,9,6,'Direction','Un sponsor influent demande des preuves de contrôle.',2,'vip'],
+['Codes-barres','D A',10,10,6,'Entrepôt','Option légère à court terme.',3]
+],[
+['Plan de relève','X DX A',22,5,4,'Exploitation','S’il est actif avant la panne du mois 5, tous les services sont protégés.',1,'guard'],
+['Contrôles usine','AX D A',21,8,4,'Qualité','Obligatoire. Sans ce contrôle, la certification des deux sites est suspendue.',1,'must'],
+['Répartition des lots','A DX A',16,20,5,'Logistique','Les lots sont mieux répartis entre les deux sites.'],
+['Maintenance mobile','D A',17,13,3,'Usine','Une application aux techniciens réduit les temps de réponse.'],
+['Ordonnancement','X D A',23,22,6,'Direction','Le directeur veut pouvoir replanifier les équipes.',2,'vip'],
+['Centre de services','A D A',13,15,6,'Soutien','Réduit les demandes entrantes. Dépend de la maintenance mobile.',2,'',3],
+['Portail de relève','D A',14,18,6,'Soutien','Le portail exploite les procédures de reprise.',2,'',0],
+['Suivi qualité','A A',12,8,6,'Qualité','Bénéfice limité, faible dépendance aux développeurs.',3]
+],[
+['Traçabilité obligatoire','AX DX A',25,7,4,'Conformité','Condition du contrat. Mise en service au mois 4 au plus tard.',1,'must'],
+['Noyau ERP','X DX D A',33,24,6,'Transformation','Second engagement ferme. Trois chantiers exploitent ses données.',1,'must'],
+['Portail transport','A D A',17,15,4,'Logistique','Réduit les écarts entre les expéditions et les réceptions.'],
+['Diagnostics atelier','D A',18,16,3,'Production','Capte immédiatement de la valeur pour les usines.'],
+['Audit de résilience','X D A',17,8,4,'Exploitation','Protège les services pendant l’incident commun du mois 5.',1,'guard'],
+['Analyse de marge','D A',13,29,6,'Direction','Le comité attend une première mesure après le déploiement ERP.',2,'vip',1],
+['Achat centralisé','A D',16,35,6,'Achats','Consolide les volumes si l’ERP est prêt.',2,'',1],
+['Réclamations clients','AD A',16,28,6,'Service','Le système dépend du noyau ERP.',3,'',1],
+['Planification des quarts','A D A',13,14,6,'RH','Des données locales permettent de travailler en dehors du programme.',3],
+['Soutien de proximité','A A',10,8,6,'Opérations','Une mesure rapide pour les superviseurs.',4]
+]]
+const situations=[
+[2,'Une commande imprévue','L’usine réclame Léa pour corriger les données d’un client important.',['Libérer une analyste','−1 analyse ce mois · +7 confiance','A',0,7],['Garder Léa sur les projets','−5 confiance','',0,-5]],
+[3,'Démonstration au comité','Le directeur veut voir un résultat utilisable.',['Présenter les gains','+8 confiance si un produit est déjà actif, sinon −6','demo',0,0],['Faire tester le prototype','−5 k$ · +3 confiance','',5,3]],
+[4,'Une équipe hésite','Le chef de quart veut être accompagné au lancement.',['Organiser une formation','−6 k$ · +4 de valeur sur les livraisons du mois','coach',6,0],['Réduire la portée','−3 confiance','',0,-3]],
+[5,'Le contrat de soutien','Le soutien courant consomme du temps de développement.',['Réserver un développeur','−1 développement · +5 confiance','D',0,5],['Acheter le renfort','−7 k$','',7,0]],
+[6,'Clôture financière','Les finances proposent un échange de ressources.',['Céder une analyste','−1 analyse · +10 k$','A',-10,0],['Tenir le plan','Aucun changement','',0,0]],
+[1,'Audit des accès','Un audit exige un architecte pendant un mois.',['Mobiliser Sam','−1 architecture · +6 confiance','X',0,6],['Mandater un cabinet','−9 k$','',9,0]],
+[2,'Deux sites en concurrence','Un directeur menace de retirer son appui.',['Partager le développement','−1 développement · +8 confiance','D',0,8],['Trancher en comité','−6 confiance','',0,-6]],
+[3,'Arbitrage du budget','Le siège veut récupérer une partie du budget.',['Rendre les crédits','−12 k$ · +8 confiance','',12,8],['Défendre les bénéfices','+4 confiance si au moins 2 produits actifs, sinon −8','proof',0,0]],
+[4,'Migration sensible','Les utilisateurs craignent une interruption.',['Répétition générale','−8 k$ · +7 confiance','',8,7],['Garder le calendrier','−6 confiance','',0,-6]],
+[5,'Incident fournisseur','Le centre de données est indisponible. Sans relève déjà active, toutes les équipes métier sont touchées.',['Activer un site de secours','−18 k$ · pleine valeur','recover',18,0],['Accepter l’interruption','Gains du mois divisés par deux · −9 confiance','outage',0,-9]],
+[6,'Dernière ligne droite','Le siège propose un renfort temporaire.',['Accepter son aide','+1 développement · −6 k$','dev',6,0],['Conserver le budget','Aucun changement','',0,0]]
+]
+const key='bureau42.career.1',months=['Janvier','Février','Mars','Avril','Mai','Juin']
+function fresh(level=0,history=[],perks=[]){return {level,history,perks,month:1,cash:chapters[level][3]+(perks.includes('fund')?20:0),trust:68+(perks.includes('trust')?10:0),value:0,spent:0,staff:{A:1,D:1,X:level?1:0},work:catalog[level].map(()=>({step:0,earn:0,late:false,cut:false})),log:[],status:'play',reason:'',idle:0}}
+let s=fresh(),plan,filter='all',view='desk',report=null,seen=false,mute=true,alternate=null
+try{let save=JSON.parse(localStorage.getItem(key));if(save&&save.s){s=save.s;seen=save.seen;mute=save.mute;plan=save.plan;report=save.report;alternate=save.alternate}}catch{}
+const data=()=>catalog[s.level].map(([name,steps,cost,gain,due,sponsor,desc,release=1,type='',dep=-1],i)=>({i,name,steps:steps.split(' '),cost,gain,due,sponsor,desc,release,type,dep,...s.work[i]}))
+const delivered=p=>p.step>=p.steps.length,mandatory=p=>p.type==='must',active=p=>!p.cut&&!delivered(p),available=p=>p.release<=s.month,locked=(p,d=data())=>p.dep>=0&&!delivered(d[p.dep]),nextStep=p=>p.steps[p.step]||'',last=p=>p.step===p.steps.length-1
+const seatCost=()=>s.level?9:7,payroll=()=>seatCost()+6*(s.staff.A+s.staff.D+s.staff.X-(s.level?3:2)),dayRate=()=>s.perks.includes('cheap')?8:11
+const emptyPlan=()=>({ids:[],drop:[],hire:'',temp:'',deal:null,shield:false})
+if(!plan)plan=emptyPlan()
+function incident(){
+let fallback=situations[s.month-2]
+if(!s.level)return s.month===1?null:fallback
+if(s.month===5&&s.level===1)return fallback
+if(s.month===5&&data().some(p=>p.type==='guard'&&delivered(p)))return [5,'Le plan de relève a fonctionné','Les opérations basculent sans interruption.',['Remercier les équipes','+8 confiance · aucun arrêt','',0,8],['Documenter le gain','+6 k$ récupérés','',-6,0]]
+return situations[s.month+4]}
+function simulate(q=plan){
+const list=data(),e=incident(),decision=e&&q.deal!=null?e[3+q.deal]:null,[,,effect='',cost=0,trust=0]=decision||[]
+let cap={...s.staff},used={A:0,D:0,X:0},spend=payroll()+cost,dc=trust,benefit=0,log=[],why=[],fails=[],done=[],pauses=0,started=0,delay=0,slow=0,earned=0
+if(e&&!decision)why.push('Réponds à la demande du mois.')
+if(effect==='demo')dc+=list.some(delivered)?8:-6
+if(effect==='proof')dc+=list.filter(delivered).length>=2?4:-8
+if(effect==='dev')cap.D++
+if(effect.length===1)cap[effect]=Math.max(0,cap[effect]-1)
+if(q.temp){cap[q.temp]++;spend+=dayRate()}
+if(q.hire){cap[q.hire]++;spend+=18}
+if(decision)log.push(e[1]+' · '+decision[0]+' ('+signed(dc)+' confiance, '+signed(-cost)+' k$).')
+const result=s.work.map(w=>({...w}))
+for(let p of list){
+let w=result[p.i],working=q.ids.includes(p.i)
+if(p.cut||!available(p))continue
+if(q.drop.includes(p.i)&&!mandatory(p)&&active(p)){
+w.cut=true;dc-=p.step?5:2;log.push('Abandon · '+p.name+' (−'+(p.step?5:2)+' confiance).');continue}
+if(working&&active(p)){
+if(locked(p,list))why.push('Prérequis incomplet pour '+p.name)
+for(let role of nextStep(p))used[role]++
+if(!p.step){spend+=p.cost;started++}
+spend+=3;w.step++
+if(w.step===p.steps.length){
+done.push(p.name);dc+=(p.type==='vip'?10:mandatory(p)?7:4)+Number(s.perks.includes('coach'))
+log.push('Mise en service · '+p.name+' (+'+p.gain+' pts/mois).')}
+}else if(p.step&&!delivered(p)){
+spend+=3;dc-=3;pauses++;log.push('Pause · '+p.name+' (−3 k$, −3 confiance).')}
+if(w.step>=p.steps.length){
+let g=p.gain+(effect==='coach'&&working?4:0);if(effect==='outage')g=Math.floor(g/2)
+benefit+=g;w.earn+=g;earned++
+}else{
+if(!working&&p.step)delay+=p.gain
+if(!working&&p.step===0&&s.month>1)slow++
+if(p.due===s.month){
+w.late=true;if(mandatory(p))fails.push('Obligation non livrée · '+p.name+' attendue au mois '+p.due+'.')
+else{dc-=p.step?10:5;log.push('Échéance manquée · '+p.name+' (−'+(p.step?10:5)+' confiance).')}}
+}}
+for(let k in used)if(used[k]>cap[k])why.push(roles[k]+' · '+used[k]+' demandés pour '+cap[k]+' disponible(s).')
+let still=list.some(p=>active(p)&&available(p)&&!q.drop.includes(p.i))
+let idle=q.ids.length===0&&still?s.idle+1:0
+if(idle){dc-=14;log.push('Aucun chantier mobilisé · −14 confiance.');if(idle>=2)fails.push('Deux mois consécutifs sans intervention. Le comité retire le mandat.')}
+if(!q.ids.length&&!q.drop.length&&!decision&&still)why.push('Choisis une affectation ou assume un mois sans chantier.')
+if(q.shield)why=why.filter(v=>!v.includes('assume'))
+if(spend>s.cash)fails.push('Budget dépassé de '+(spend-s.cash)+' k$.')
+let confidence=Math.min(100,Math.max(0,s.trust+dc))
+if(confidence<35)fails.push('Confiance inférieure au seuil de 35 %.')
+if(s.month===6&&s.value+benefit<chapters[s.level][4])fails.push('Valeur insuffisante · '+(s.value+benefit)+' sur '+chapters[s.level][4]+' points attendus.')
+let required=list.filter(p=>mandatory(p)&&result[p.i].step<p.steps.length&&p.due-s.month<p.steps.length-result[p.i].step).map(p=>p.name)
+let left=5-(s.month-1),reserve=left*(payroll()+(q.hire?6:0)),outlook=s.value+benefit*(1+left)
+return {cap,used,spend,dc:confidence-s.trust,confidence,benefit,log,why,fails,done,result,pauses,started,required,idle,reserve,delay,outlook,earned}}
+function signed(v){return v>0?'+'+v:String(v)}
+function resolve(){
+let r=simulate()
+if(r.why.length)return false
+const period=s.month
+s.cash-=r.spend;s.spent+=r.spend;s.trust=r.confidence;s.value+=r.benefit;s.work=r.result;s.idle=r.idle
+if(plan.hire)s.staff[plan.hire]++
+report={period,log:r.log,spend:r.spend,gain:r.benefit,dc:r.dc,done:r.done,delay:r.delay,staff:plan.hire,lesson:r.pauses?2:r.done.length?4:r.idle?1:period-1,assign:plan.ids.map(i=>data()[i].name)}
+s.log.push(report)
+if(r.fails.length){s.status='lost';s.reason=r.fails.join(' ')}
+else if(s.month===6)s.status=s.level===3?'champion':'won'
+else s.month++
+plan=emptyPlan();alternate=null;filter='all';return true}
+function promote(perk){
+if(s.status!=='won')return
+s=fresh(s.level+1,s.history.concat([{name:chapters[s.level][2],value:s.value,cash:s.cash,trust:s.trust}]),s.perks.concat(perk));plan=emptyPlan();report=null;alternate=null;filter='all'}
+const $=id=>document.getElementById(id),btn=(t,f,c='',d=false)=>'<button class="'+c+'" onclick="'+f+'" '+(d?'disabled':'')+'>'+t+'</button>',b=(t,f,c='',d=false)=>btn(t,f,'btn '+c,d),money=n=>n+' k$',title=()=>chapters[s.level],stage=step=>task[step]||step,copy=x=>JSON.parse(JSON.stringify(x)),rows=(head,body)=>'<div class=scroll><table><thead><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>',tr=(...items)=>'<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+function storeGame(){try{localStorage.setItem(key,JSON.stringify({s,plan,alternate,report,seen,mute}));$('save').innerText='Partie enregistrée sur cet appareil'}catch{$('save').innerText='Sauvegarde indisponible · exporte ta partie'}}
+function show(t,h,wide=false){$('caption').textContent=t;$('box').className=wide?'wide':'';$('inside').innerHTML=h;if(!$('box').open)$('box').showModal();$('box').scrollTop=0}
+function closeModal(){$('box').close()}
+let audio
+function fx(p=440){if(mute)return;try{audio=audio||new AudioContext();audio.resume();let o=audio.createOscillator(),gain=audio.createGain();o.type='triangle';o.frequency.value=p;gain.gain.setValueAtTime(.09,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.17);o.connect(gain);gain.connect(audio.destination);o.start();o.stop(audio.currentTime+.18)}catch{}}
+function portrait(k){let a=['00111100','01111110','01222210','02122120','02222220','00233200','05522550','55555555'],c=['none',k==='A'?'#9f4927':k==='D'?'#262339':'#534b50',k==='D'?'#b87454':'#f3b889','#aa6246','#eee',{A:'#cc6142',D:'#168578',X:'#4965bb'}[k]];return '<svg class=avatar viewBox="0 0 8 8" aria-hidden="true">'+a.flatMap((r,i)=>[...r].map((n,j)=>'<rect x="'+j+'" y="'+i+'" width="1" height="1" fill="'+c[n]+'"/>')).join('')+'</svg>'}
+function art(level=s.level){let z=[0,1,1,2][level];return '<div class=art><img src="./office.jpg" style="transform:translateY(-'+[0,36.4,69.7][z]+'%)" alt="Bureau de l’équipe TI"><span class="lamp mono">BUREAU '+('0'+(level+1))+' / 04</span></div>'}
+function flow(p){return '<div class=flow>'+p.steps.map((step,i)=>'<span class="phase '+(i<p.step?'clear':i===p.step?'focus':'')+'">'+(i<p.step?'✓ ':i===p.step?'▶ ':'')+step.split('').join('+')+'</span>').join('<i>→</i>')+'</div>'}
+const picked=id=>plan.ids.includes(id),dropping=id=>plan.drop.includes(id),stepName=p=>last(p)?'Adoption':stage(nextStep(p)),label=k=>k==='X'?'Architecture':roles[k]
+function card(p){
+let i=p.i,on=picked(i),finished=delivered(p),wait=locked(p),drop=dropping(i),deadline=p.due-s.month+1,slack=deadline-(p.steps.length-p.step),state=finished?'En service':drop?'Retrait prévu':p.cut?'Abandonné':wait?'Prérequis':p.step&&!on?'En pause':p.step?'En cours':p.release===s.month&&s.month>1?'Nouvelle demande':'Proposition'
+let tag=mandatory(p)?'Obligatoire':p.type==='guard'?'Protection':p.type==='vip'?'Sponsor clé':p.sponsor
+let details=finished?'+'+p.earn+' pts réalisés':p.cut?'Fermé':wait?'Attend '+data()[p.dep].name:drop?'Retrait à la clôture':stepName(p)+' · '+nextStep(p).split('').map(k=>roles[k]).join(' + ')
+return '<article class="ticket '+(on?'picked ':finished?'done ':p.step&&!drop?'paused ':'')+(mandatory(p)&&!finished?'required':'')+'"><div><div class="tag '+(mandatory(p)&&!finished?'red':'dim')+'">'+tag+' · '+state+'</div><h3>'+btn(p.name,'detail('+i+')')+'</h3><p>'+details+'</p><div class=meta>'+flow(p)+'<b class=green>+'+p.gain+' pts/mois</b>'+(active(p)?'<span class="'+(slack<=0?'red':'dim')+'">'+(p.late?'En retard':slack===0?'Dernier départ · ':'')+(p.late?'':'M'+p.due)+'</span>':'')+'</div></div><div class=rowMobile>'+(finished||p.cut?'':drop?b('Rétablir','cut('+i+')'):wait?b('Bloqué','detail('+i+')','subtle'):b(on?'✓ Affecté':(p.step?'Continuer':'Lancer')+' · '+(3+(p.step?0:p.cost))+' k$','toggle('+i+')',on?'ok':'',s.status!=='play'))+btn('Voir le dossier','detail('+i+')','link')+'</div></article>'}
+function roster(r){return Object.keys(roles).filter(k=>s.staff[k]).map(k=>'<div class=people>'+portrait(k)+'<div><b>'+crew[k]+' · '+roles[k]+'</b><div class="mono dim">'+k+'　'+r.used[k]+' / '+r.cap[k]+'</div></div><div class=slots>'+Array.from({length:Math.max(r.used[k],r.cap[k])},(_,i)=>'<i class="'+(i>=r.cap[k]?'over':i<r.used[k]?'busy':'')+'"></i>').join('')+'</div></div>').join('')}
+function kpis(r){let target=title()[4];return '<div class=kpis>'+[['Budget',s.cash+' k$',signed(-r.spend)+' k$'],['Valeur',s.value+'/'+target,'+'+r.benefit+' pts'],['Confiance',s.trust+' %',signed(r.dc)+' pts']].map(([n,x,v],i)=>'<div class=kpi><small>'+n+'</small><strong>'+x+'</strong><span class="'+(i===0?s.cash-r.spend<r.reserve?'red':'dim':i===2&&r.dc<0?'red':'green')+'">'+v+'</span></div>').join('')+'</div><div class=meter><i style="width:'+Math.min(100,100*s.value/target)+'%"></i><em style="width:'+Math.min(100,100*r.benefit/target)+'%"></em></div>'}
+function warnings(r){let d=r.why.concat(r.fails);if(r.required.length&&!r.fails.length)d.push('Délai désormais impossible en validant ce plan · '+r.required.join(', '));if(s.cash-r.spend<r.reserve&&!r.fails.length)d.push('La réserve ne couvre plus les salaires restants.');return d.length?'<div class="note alert">'+d.join('<br>')+'</div>':r.pauses?'<div class=note>'+r.pauses+' pause(s) · '+(r.pauses*3)+' k$ de remobilisation. Décalage potentiel de '+r.delay+' points.</div>':''}
+function render(){
+let r=simulate(),d=data(),e=incident(),finished=s.status!=='play',list=d.filter(available).filter(p=>filter==='all'?active(p):filter==='run'?p.step&&active(p):!active(p))
+$('top').innerHTML='<div class=title><div><small>'+title()[1]+' · Mandat '+(s.level+1)+'</small><h1>'+title()[2]+'</h1></div><div><div class=date>'+months[s.month-1]+'　'+s.month+'/6</div><div class=timeline>'+[1,2,3,4,5,6].map(k=>'<i class="'+(k<s.month?'past':k===s.month?'now':'')+'"></i>').join('')+'</div></div></div>'
+$('left').innerHTML='<div class=office>'+art()+'<div class=strip><span><b>Cible</b>　'+title()[4]+' pts avant fin juin · confiance ≥ 35 %</span>'+btn('Brief ↗','brief()')+'</div></div>'+(finished?b('Voir le bilan','showReport()','full accent'):e?'<button class="task '+(plan.deal!=null?'resolved':'')+'" onclick="decide()"><span class=badge>'+(plan.deal==null?'!':'✓')+'</span><div>'+e[1]+'<span>'+(plan.deal==null?'Une décision attend ta réponse':e[3+plan.deal][0])+'</span></div>↗</button>':'<div class=note><b>Premier tour</b> · Choisis les projets du mois. Chaque personne assure une étape. Pour avancer en parallèle, cherche deux besoins complémentaires.</div>')+'<div class=toolbar><h2>Dossiers</h2><div class=filters>'+['À piloter','En cours','Clos'].map((t,i)=>btn(t+' '+[d.filter(p=>available(p)&&active(p)).length,d.filter(p=>p.step&&active(p)).length,d.filter(p=>!active(p)).length][i],'tab('+i+')',filter===['all','run','done'][i]?'on':'')).join('')+'</div></div><div class=desk>'+(list.map(card).join('')||'<div class=empty>Aucun dossier ici pour le moment.</div>')+'</div><p class=legend>A = analyse　·　D = développement'+(s.level?'　·　X = architecture':'')+'. Une flèche représente un changement de mois. La dernière étape met le produit en service.</p>'
+$('right').innerHTML='<div class=paper><div class=section><div class=row style="margin-bottom:12px"><b class=asideTitle>Prévision du mois</b>'+btn('Détail','finance()','link')+'</div>'+kpis(r)+'</div><div class=section><div class=row><b>Ton équipe</b>'+btn('Renforts +','staffing()','link',finished)+'</div>'+roster(r)+'<div class=small>'+(plan.temp||plan.hire?'Renfort · '+[plan.temp,plan.hire].filter(Boolean).map(label).join(' et '):'Une case = un mois de disponibilité.')+'</div></div><div class=section><div class=row><b>Plan '+(alternate?'B':'A')+' · '+plan.ids.length+' étapes</b>'+btn('Comparer','compare()','link',finished)+'</div><p class=small>'+ (plan.ids.map(i=>d[i].name).join(' · ')||'Aucune équipe affectée')+'</p>'+warnings(r)+b(finished?'Bilan du mandat':'Valider '+months[s.month-1].toLowerCase()+' →',finished?'showReport()':'review()','full accent')+'<div class=footline>'+btn('Historique','historyView()','link')+btn('Effacer le plan','resetPlan()','link',finished)+'</div></div></div>'
+$('mobile').innerHTML=btn('<div class=mono>'+s.cash+' k$ · '+s.value+'/'+title()[4]+' pts · '+s.trust+' %</div><div class=tiny>'+Object.keys(roles).filter(k=>s.staff[k]).map(k=>k+' '+r.used[k]+'/'+r.cap[k]).join('　')+'　Équipe ↗</div>',finished?'showReport()':'staffing()')+b(finished?'Bilan':e&&plan.deal==null?'Décider →':r.why.length?'Ajuster →':'Valider →',finished?'showReport()':'review()','accent')
+storeGame()
+}
+function tab(i){filter=['all','run','done'][i];render()}
+function toggle(i){if(s.status!=='play')return;plan.ids=picked(i)?plan.ids.filter(k=>k!==i):plan.ids.concat(i);fx(picked(i)?590:320);render()}
+function cut(i){if(mandatory(data()[i]))return;plan.ids=plan.ids.filter(k=>k!==i);plan.drop=dropping(i)?plan.drop.filter(k=>k!==i):plan.drop.concat(i);closeModal();render()}
+function resetPlan(){plan=emptyPlan();render()}
+function detail(i){
+let p=data()[i],dep=locked(p),availableGain=Math.max(0,8-s.month-(p.steps.length-p.step))*p.gain
+show(p.name,'<small>'+p.sponsor+' · cible M'+p.due+'</small><p>'+p.desc+'</p>'+flow(p)+'<div class=entry>'+p.steps.map((x,j)=>'<p><b>'+(j<p.step?'✓ ':'')+(j+1)+'. '+(j===p.steps.length-1?'Adoption':stage(x))+'</b> · '+x.split('').map(label).join(' et ')+'</p>').join('')+'</div><p>Engagement initial de '+money(p.cost)+' et 3 k$ par étape. Coût total sans pause de '+money(p.cost+p.steps.length*3)+'.</p><p>'+(delivered(p)?'Bénéfice observé · '+p.earn+' points.':'Si tu avances chaque mois, potentiel restant de '+availableGain+' points avant juin, hors aléas.')+'</p>'+(mandatory(p)?'<div class="note alert">Condition du mandat. Un retard entraîne la révocation.</div>':'<div class=note>Un retard coûte 5 points de confiance, ou 10 si le chantier a commencé. Un retrait avant échéance coûte '+(p.step?5:2)+' points. Les dépenses passées sont conservées.</div>')+(dep?'<p>Prérequis · '+data()[p.dep].name+' en service dès le début du mois.</p>':'')+(active(p)&&s.status==='play'?'<div class=actions>'+(!dep&&!dropping(i)?b(picked(i)?'Libérer l’équipe':'Affecter ce mois','closeModal();toggle('+i+')','accent'):'')+(!mandatory(p)?b(dropping(i)?'Annuler le retrait':'Retirer du portefeuille','cut('+i+')'):'')+'</div>':''))}
+function decide(){let e=incident();if(!e)return;show(e[1],'<small>Comité TI · '+months[s.month-1]+'</small><p>'+e[2]+'</p>'+e.slice(3).map(([t,f],i)=>btn(t+'<p>'+f+'</p>','plan.deal='+i+';closeModal();render()','pick '+(plan.deal===i?'chosen':''))).join('')+'<p class=small>Tu peux revenir sur ta décision avant de valider le mois.</p>')}
+function staffing(){let r=simulate()
+show('Répartir la capacité',roster(r)+'<p>Les renforts sont disponibles dès ce mois. Cumule au besoin un contrat et une embauche.</p>'+['temp','hire'].map((k,i)=>'<div class=entry><b>'+(i?'Embauche · 18 k$ maintenant, puis 6 k$/mois':'Consultant · '+dayRate()+' k$ pour ce mois')+'</b><div class=actions>'+['',...Object.keys(roles).filter(v=>s.staff[v])].map(v=>b(v?roles[v]:'Aucun',"setStaff('"+k+"','"+v+"')",plan[k]===v?'ok':'')).join('')+'</div></div>').join('')+warnings(r)+b('Revenir au bureau','closeModal()','full accent'))}
+function setStaff(k,v){if(s.status!=='play')return;plan[k]=v;render();staffing()}
+function finance(){let r=simulate(),opening=title()[3]+(s.perks.includes('fund')?20:0)
+show('Budget et prévision',rows('En milliers de dollars|k$',tr('Budget initial',opening)+tr('Déjà consommé',s.spent)+tr('Salaires du mois',payroll())+tr('Chantiers et pauses',plan.ids.reduce((v,i)=>v+(data()[i].step?0:data()[i].cost)+3,0)+3*r.pauses)+tr('Renforts et arbitrage',r.spend-payroll()-plan.ids.reduce((v,i)=>v+(data()[i].step?0:data()[i].cost)+3,0)-r.pauses*3)+tr('Solde après validation',s.cash-r.spend)+tr('Salaires futurs estimés',r.reserve)+tr('Disponible hors salaires',s.cash-r.spend-r.reserve))+'<p>Valeur prévue à fin juin si les produits actifs gardent le rythme du mois et qu’aucun autre ne démarre · <b>'+r.outlook+' pts</b>. Les effets ponctuels peuvent fausser cette extrapolation.</p>'+b('Planning sur six mois','calendarView()','full'))}
+function calendarView(){
+let list=data().filter(p=>available(p)&&active(p)),cap=simulate().cap
+let starts={}
+function earliest(p){if(starts[p.i])return starts[p.i]
+let first=s.month+(picked(p.i)?0:1);if(locked(p)){let d=data()[p.dep];first=Math.max(first,earliest(d)+d.steps.length-d.step)}
+return starts[p.i]=first}
+let demand=months.map((_,m)=>({A:0,D:0,X:0}))
+let grid=list.map(p=>tr(p.name,...months.map((_,m)=>{if(m+1<s.month)return '·';let k=m+1-earliest(p)+p.step,step=k>=p.step?p.steps[k]:null;if(!step||dropping(p.i))return '—';for(let v of step)demand[m][v]++;return '<span class="phase '+(m+1>p.due?'':'focus')+'">'+step+'</span>'}))).join('')
+let load=Object.keys(roles).filter(k=>s.staff[k]).map(k=>tr('<b>'+roles[k]+'</b>',...demand.map((d,i)=>{let c=i===s.month-1?cap[k]:s.staff[k]+Number(plan.hire===k);return i<s.month-1?'·':'<b class="'+(d[k]>c?'red':'green')+'">'+d[k]+'/'+c+'</b>'}))).join('')
+show('Planning de capacité','<p>Cette projection garde tes choix du mois. Dès le prochain tour, elle tente de lancer tous les dossiers ouverts au plus tôt pour révéler les surcharges.</p>'+rows('Demande|Jan|Fév|Mar|Avr|Mai|Juin',load+grid)+'<p class=small>En rouge, la demande dépasse la capacité. Les consultants sont temporaires. Les événements futurs et les nouvelles demandes restent inconnus.</p>'+b('Revenir au jeu','closeModal()','full'),true)}
+function compare(){
+if(!alternate){alternate=copy(plan);storeGame();show('Plan A mémorisé','<p>Modifie tes affectations et ta réponse au comité pour créer le plan B. Rouvre « Comparer » avant de valider le mois.</p>'+b('Préparer le plan B','closeModal()','full accent'));return}
+let a=simulate(alternate),v=simulate()
+show('Arbitrage A / B',rows('Ce mois|A · mémorisé|B · actuel',tr('Coût',money(a.spend),money(v.spend))+tr('Valeur',a.benefit,v.benefit)+tr('Confiance finale',a.confidence,v.confidence)+tr('Pauses',a.pauses,v.pauses)+tr('Blocages',a.why.length,v.why.length)+tr('Obligations compromises',a.required.join(', ')||'—',v.required.join(', ')||'—'))+'<div class=actions>'+b('Reprendre A','plan=alternate;alternate=null;closeModal();render()')+b('Garder B','alternate=null;closeModal();render()','accent')+'</div>')}
+const lessons=[
+['Alignement stratégique','Le mandat fixe un objectif commun. Compare ce que chaque projet peut encore rapporter sur la période, en tenant compte des autres dossiers qu’il écarte.'],
+['Gouvernance','Une obligation est une condition de sélection. Vérifie la date et réserve la capacité minimale avant de classer les propositions discrétionnaires.'],
+['Capacité et aptitudes','Une équipe libre peut ne pas posséder la compétence qui manque. Compare les besoins par métier et par mois. Une pause sur un chantier déjà lancé coûte du temps et de la confiance.'],
+['Parties prenantes','Les sponsors réagissent aux engagements pris. Préviens les retards en retirant tôt un projet peu prioritaire ou en négociant une ressource.'],
+['Valeur','Une étape technique ne produit aucun point seule. Une fois le produit adopté, ses bénéfices reviennent chaque mois. Différer la mise en service d’un mois peut enlever un mois entier de gains.'],
+['Risques','Un fournisseur partagé concentre les risques. Une relève protège plusieurs services, mais consomme elle aussi des ressources. Compare le coût de protection à l’exposition totale.']]
+function guide(){show('Guide de poche','<p>Tu diriges le portefeuille TI. Tu as six mois pour atteindre la cible de valeur sans dépasser le budget, manquer une obligation ou tomber sous 35 % de confiance.</p><div class=note><b>Le premier mois</b><br>Choisis une étape A et une étape D compatibles, puis valide. Le mois suivant, choisis à nouveau les affectations. Une équipe ne travaille jamais en pilote automatique.</div><details open><summary>Règles du comité</summary><p>Le prix du bouton inclut le démarrage éventuel et 3 k$ de travail. Un dossier commencé mais non servi coûte encore 3 k$ et 3 points de confiance par mois de pause. Deux mois consécutifs sans équipe affectée alors que des dossiers restent ouverts entraînent la révocation.</p><p>Une échéance ratée coûte 5 points de confiance, ou 10 sur un engagement lancé. Un retrait anticipé coûte 2 ou 5 points. Une mise en service rapporte 4 points de confiance, 7 pour une obligation et 10 pour un sponsor clé.</p></details><details><summary>Cycle de vie</summary><p>Lis le mandat, planifie les compétences, exécute les étapes puis rééquilibre le portefeuille après chaque bilan. Les coûts et les gains sont surveillés à chaque clôture.</p></details>'+lessons.map(([n,t],i)=>'<details><summary>0'+(i+1)+'　'+n+'</summary><p>'+t+'</p></details>').join('')+'<p class=small>Simulation fictive inspirée des six domaines de ton résumé du standard PMI. Les barèmes, salaires et seuils sont propres au jeu.</p>')}
+function brief(){
+show('Lettre de mission',art()+'<div class=entry><small>Mandat '+(s.level+1)+' / 4 · '+title()[1]+'</small><h2 class=big>'+title()[2]+'</h2><p>'+title()[5]+'</p></div><div class=entry><b>'+title()[3]+' k$ de base · '+title()[4]+' pts à réaliser · 6 mois</b><p>Dépenser plus que ton budget, tomber sous 35 % de confiance ou manquer une obligation met fin au mandat.</p></div>'+data().filter(mandatory).map(p=>'<div class="note alert">'+p.name+' obligatoire avant la clôture du mois '+p.due+'.</div>').join('')+b(s.month===1?'Prendre les commandes →':'Revenir au bureau','closeModal()','full accent')+b('Comment jouer ?','guide()','full'))}
+function review(){
+let r=simulate()
+if(s.status!=='play')return showReport()
+if(incident()&&plan.deal==null)return decide()
+let d=data()
+show('Comité de '+months[s.month-1].toLowerCase(),kpis(r)+'<div class=entry>'+(plan.ids.map(i=>'<p><b>'+d[i].name+'</b> · '+stepName(d[i])+'</p>').join('')||'Aucun chantier mobilisé.')+'</div>'+warnings(r)+(r.log.length?'<p class=small>'+r.log.join('<br>')+'</p>':'')+(r.why.length?b('Revoir l’équipe','staffing()','full')+(r.why.every(v=>v.includes('assume'))?b('Assumer un mois vide','plan.shield=true;render();review()','full'):''):b(r.fails.length?'Accepter la fin du mandat':r.required.length?'Valider malgré le risque':'Clôturer le mois →','commitMonth()','full accent'))+b('Modifier mon plan','closeModal()','full'))
+}
+function commitMonth(){if(s.status!=='play'||!resolve())return;fx(s.status==='lost'?145:720);render();showReport();window.scrollTo(0,0)}
+function recap(r){return '<div class=entry><small>'+months[r.period-1]+'</small><h3>+'+r.gain+' pts　·　'+money(r.spend)+'　·　'+signed(r.dc)+' confiance</h3><p class=small>'+r.assign.join(' / ')+'</p>'+r.log.map(t=>'<p class=small>'+t+'</p>').join('')+'</div>'}
+function historyView(){show('Rapports du comité',s.history.map(h=>'<div class=note>'+h.name+' · '+h.value+' pts · '+h.trust+' %</div>').join('')+(s.log.length?s.log.slice().reverse().map(recap).join(''):'<p>Le premier rapport sera disponible à la clôture du mois.</p>')+rows('Bénéfices réalisés|Points',data().filter(delivered).map(p=>tr(p.name,p.earn)).join('')))}
+const perks=[['fund','Marge de manœuvre','+20 k$ à chaque prochain mandat.'],['cheap','Accord fournisseur','Les consultants coûtent 8 k$ au lieu de 11.'],['trust','Capital politique','+10 points de confiance en début de mandat.'],['coach','Mentorat','+1 point de confiance par livraison future.']]
+function showReport(){
+if(!report)return historyView()
+let r=report,rec=recap(r),d=data(),winner=s.status==='won'||s.status==='champion',intro='<small>'+title()[2]+'</small><div class=big>'+s.value+' / '+title()[4]+' pts</div><p>Budget restant · '+s.cash+' k$　 Confiance · '+s.trust+' %</p>'
+if(s.status==='lost')return show('Le comité retire ton mandat',intro+'<div class="note alert">'+s.reason+'</div>'+rec+'<p>Tu conserves les promotions passées. Essaie un autre ordre ou compare deux plans avant de t’engager.</p>'+b('Rejouer ce mandat','retry()','full accent')+b('Examiner les résultats','historyView()','full'))
+if(winner)return show(s.status==='champion'?'Carrière réussie !':'Promotion obtenue',intro+rows('Produit|Valeur réalisée',d.filter(delivered).map(p=>tr(p.name,p.earn)).join(''))+(s.status==='champion'?'<p>Tu as dirigé quatre portefeuilles sur 24 mois. Valeur totale · '+(s.value+s.history.reduce((v,h)=>v+h.value,0))+' points.</p>'+b('Revoir ma carrière','historyView()','full')+b('Nouvelle carrière','newAsk()','full'):'<h3 style="margin-top:14px">Prochain poste · '+chapters[s.level+1][1]+'</h3><p>Choisis un avantage permanent.</p>'+perks.filter(([id])=>!s.perks.includes(id)).map(([id,t,f])=>btn(t+'<p>'+f+'</p>',"up('"+id+"')",'pick')).join('')))
+let e=incident(),[n,t]=lessons[r.lesson],fresh=d.filter(p=>p.release===s.month)
+show('Bilan · '+months[r.period-1],rec+(fresh.length?'<div class=note>Nouvelles demandes · '+fresh.map(p=>p.name).join(', ')+'</div>':'')+'<details><summary>'+n+' · débrief</summary><p>'+t+'</p></details>'+b(e?'Prochaine décision →':'Retour au bureau','afterReport()','full accent')+'<p class=small>Les affectations du mois sont libérées. Pense à reconduire les chantiers prioritaires.</p>')}
+function afterReport(){closeModal();if(incident())decide()}
+function up(id){promote(id);render();brief()}
+function retry(){s=fresh(s.level,s.history,s.perks);report=null;alternate=null;plan=emptyPlan();filter='all';render();brief()}
+function newAsk(){show('Nouvelle carrière ?','<p>Cette action remplacera ta carrière actuelle.</p>'+b('Recommencer au premier mandat','s=fresh();retry()','full')+b('Annuler','closeModal()','full'))}
+function options(){show('Bureau 42','<p>Sur iPhone, ouvre le jeu dans Safari puis Partager → Sur l’écran d’accueil. Lance une fois le jeu installé avec Internet.</p><p class=small>'+$('offline').innerText+'</p>'+b(mute?'Activer le son':'Couper le son','mute=!mute;fx();storeGame();options()','full')+b('Exporter ma carrière','exportGame()','full')+'<p>Importer une sauvegarde Bureau 42</p><input type=file accept=".json,application/json" onchange="importGame(this.files[0])"><p id=error></p>'+b('Recommencer ce mandat','retryAsk()','full')+b('Nouvelle carrière','newAsk()','full'))}
+function retryAsk(){show('Rejouer les six mois ?','<p>Seul ton mandat en cours sera réinitialisé.</p>'+b('Confirmer','retry()','full')+b('Annuler','closeModal()','full'))}
+async function exportGame(){let file=new File([JSON.stringify({s,plan,report,alternate})],'Bureau42-Mandat'+(s.level+1)+'.json',{type:'application/json'});try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}let a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function importGame(f){if(!f)return;let old={s,plan,report,alternate}
+try{let x=JSON.parse(await f.text());if(/[<>]/.test(JSON.stringify(x))||!catalog[x.s.level]||x.s.work.length!==catalog[x.s.level].length||!months[x.s.month-1]||!['play','won','lost','champion'].includes(x.s.status)||!Array.isArray(x.s.log)||!x.plan.ids.every(i=>Number.isInteger(i)&&i>=0&&i<x.s.work.length))throw Error()
+if(!confirm('Remplacer la partie en cours ?'))return;s=x.s;plan=x.plan;report=x.report||null;alternate=x.alternate||null;filter='all';simulate();render();closeModal()}catch{({s,plan,report,alternate}=old);$('error').innerText='Sauvegarde incompatible.'}}
+render()
+if(!seen){seen=true;storeGame();brief()}else if(s.status!=='play')showReport()
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(reg=>{let c=new MessageChannel();c.port1.onmessage=e=>$('offline').textContent=e.data?'Prêt hors ligne':'Recharge le jeu en ligne';reg.active.postMessage('ready?',[c.port2])}).catch(()=>$('offline').textContent='Mode connecté')
+</script></body></html>
