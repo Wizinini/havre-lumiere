@@ -25,6 +25,44 @@
 .item4{border:1px solid #cac2b4;margin:7px auto;border-radius:4px;padding:12px}.item4 small{grid-column:1/-1}.item4 span{font-size:12px}.take4{background:#e3f4e9;border-color:#22725b}
 .dashboard4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0;background:#19233a;color:white;padding:12px 7px;border-radius:5px;font-size:12px;text-align:center}.dashboard4 b{display:block;color:#98e9c7;font:700 14px monospace;margin-top:4px}
 .coach4{display:flex;align-items:center;gap:12px;background:#e1eee8;border:1px solid #9bbfae;margin:10px 0;width:100%;padding:10px 12px;text-align:left;border-radius:4px}.coach4 span{flex:1;font-size:13px}.coach4 small{display:block;color:#116352;margin-bottom:3px}.coach4 .avatar{width:32px;height:32px}
+.guided5{padding-bottom:env(safe-area-inset-bottom);background:#ede9de}
+.guided5 main.wrap{max-width:704px;padding:clamp(16px,5vh,60px) 16px 36px}
+.guided5 nav.wrap{max-width:1040px;padding:0 18px}
+.guided5 .layout{display:block}.guided5 #mobile,.guided5 .footer,.guided5 #right,.guided5 #top{display:none}
+.guided5 .brand small{display:none}.guided5 nav button,.expanded5 nav button{font-size:15px;min-height:44px}
+.quiet{background:#fffdf6;border:2px solid #1b253d;border-radius:10px;box-shadow:0 4px 0 #1b253d;overflow:hidden}
+.quiet.later{overflow:visible}
+.quiet .art{aspect-ratio:3.45;border-bottom:2px solid var(--ink)}
+.quiet .art img{width:130%;left:-15%}.quiet .lamp{display:none}
+.story{padding:clamp(19px,4vw,35px)}
+.eyeline{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;color:#5f6166}
+.eyeline small,.story>small{color:#106857;font-size:12px;letter-spacing:1px}
+.story h1{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-1.2px;line-height:1.09;margin:14px 0 12px;text-wrap:balance}
+.story>p{font-size:17px;line-height:1.5;color:#40475a}
+.actor5{margin:24px 0 20px;display:flex;gap:16px;align-items:center;padding:16px 0;border-block:1px solid #d8d6ca}
+.actor5 .avatar{width:48px;height:48px;flex-shrink:0;border:0;background:transparent}
+.actor5 p,.tip5 p{font-size:15px;line-height:1.4;margin-top:4px}
+.go5{background:#ff884e;color:#161f38;border:2px solid #1b253d;border-radius:6px;box-shadow:0 3px 0 #1b253d;padding:14px 18px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-size:17px;line-height:1.2;font-weight:750;width:100%;margin:14px 0 6px}
+.go5:active{transform:translateY(2px);box-shadow:none}.go5 span{font-size:22px}
+.below5{text-align:center;font-size:13px;color:#62636a;margin-top:15px}
+.way,.pick5 button{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:16px;padding:13px 6px;min-height:48px;width:100%;border-bottom:1px solid #d7d5cb;text-align:left}
+.way span{color:var(--green);font-size:20px}
+.pick5 button{font-size:15px;font-weight:500;border:1px solid #c0beb8;border-radius:5px;margin-bottom:7px;padding:12px}
+.pick5 button.chosen5{border:2px solid #137560;background:#e6f6ef;padding:11px}
+.pick5 button span:before{content:'○ ';color:#186658}.pick5 button.chosen5 span:before{content:'● '}
+.pick5 b{font-size:13px;text-align:right}.story .effect5{font-size:14px;line-height:1.35}
+.pay5{display:flex;flex-direction:column;padding:16px;background:#19324a;color:#fff9e5;text-align:center;margin:20px 0;border-radius:5px}.pay5 strong{color:#8df4c7;font-size:32px}
+.load5{display:flex;gap:9px;justify-content:space-between;margin:16px 0 5px;padding:10px 0;border-block:1px solid #d8d6ca}
+.load5 button{font-size:14px;font-weight:500;min-height:34px}.load5 b{display:inline-block}
+.job5{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 10px;border-bottom:1px solid #dfded6}
+.job5 p{font-size:14px;line-height:1.4;margin-top:3px}.job5 p.dim{font-size:13px}
+.name5{text-align:left;font-weight:750;font-size:17px}.select5{border:1px solid #898d96;border-radius:5px;padding:9px;min-height:44px;font-size:14px;flex-shrink:0}
+.yes5{background:#e4f3e9}.yes5 .select5{color:white;background:#116957;border-color:#116957}
+.tip5{margin-top:15px;background:#f3efe3;padding:14px;border-radius:5px}.next5{position:sticky;bottom:0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#fffdf6;z-index:1}
+.guided5 dialog .link,.story>.link{display:block;min-height:44px;margin:0 auto;padding:10px 6px}
+@media(max-width:520px){.guided5 main.wrap{padding:12px 11px 30px}.story{padding:18px}.quiet .art{aspect-ratio:2.72}.quiet .art img{width:157%;left:-28%}.actor5{margin:15px 0 12px;gap:12px;padding:12px 0}.story>p{font-size:16px}.eyeline{font-size:13px}.story h1{font-size:29px}.go5{padding:12px;font-size:16px}.job5{padding:12px 4px}.load5 button{font-size:13px}.name5{font-size:16px}}
+@media(max-height:710px){.quiet .art{aspect-ratio:4.5}.story{padding:14px}.actor5{margin:10px 0;padding:8px 0}.story h1{font-size:25px;margin:8px 0}.story>p{font-size:15px}.go5{margin-top:10px}.below5{margin-top:10px}}
+@media(prefers-reduced-motion:no-preference){.actor5 .avatar{animation:arrive .42s ease-out}.pay5 strong{animation:stamp3 .42s}@keyframes arrive{from{transform:translateX(-7px);opacity:.3}}}
 </style></head>
 <body><header><nav class=wrap><div class=brand><img alt="" src="./icon-180.png">BUREAU 42 <small>Portfolio Tycoon</small></div><div class=actions><button onclick="calendarView()">Planning</button><button onclick="guide()">Guide</button><button onclick="options()" aria-label="Options et sauvegarde">•••</button></div></nav></header>
 <main class=wrap><div id=top></div><div class=layout><div class=left id=left></div><aside class=right id=right></aside></div><div class=footer><span id=save></span><button onclick="options()">Sauvegarde et installation</button><span id=offline></span></div></main><div id=mobile></div>
@@ -545,7 +583,136 @@ function goalBox(){
  let prize=['Renforts et embauches','Sam · architecte','Guichet de qualification','Extensions et risques','Dossiers obligatoires','Prévisions financières','Risques partagés','Priorités accélérées','Conseil de direction','Mode libre'][g.r]
  return '<div class=section><div class=row><b>'+(g.win?'Mode libre':'Promotion')+'</b>'+btn('Carrière ↗','ladder()','link')+'</div>'+track(g.points,targets[g.r])+'<div class=entry>'+a.map(v=>tick(...v)).join('')+'</div><p class=small>'+tips[g.r]+'</p>'+(g.win?'':'<div class=note>Prochain déblocage<br><b>'+prize+'</b></div>')+'</div>'
 }
-function paint(){stop3();enrich();
+let fullDesk=false,firstChoice=0
+try{fullDesk=localStorage.getItem('bureau42.wide')==='yes'}catch{}
+const when=()=>['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'][(g.m-1)%12]+' '+(2027+Math.floor((g.m-1)/12))
+function switchDesk(){
+ fullDesk=!fullDesk
+ try{localStorage.setItem('bureau42.wide',fullDesk?'yes':'no')}catch{}
+ closeModal();paint();window.scrollTo(0,0)
+}
+function simpleMenu(){
+ let early=!g.r
+ let entries=[['Mon objectif','todayGoal()'],['Parcours et mentor','mentor4()'],['Bilan complet','report42(true)']]
+ if(!g.log.length)entries.pop()
+ if(!early)entries.push(['Investir dans les piliers','tree()'],['Former et reposer l’équipe','team3()'],['Recruter ou emprunter un renfort','staffView()'],['Améliorer le bureau','officeShop()'],['Produits et bénéfices','museum()'],['Défis du mois','optionalTasks()'])
+ if(g.r===9)entries.push(['Conseil final','board4()'])
+ entries.push([fullDesk?'Revenir à la vue guidée':'Vue détaillée et vitesses','switchDesk()'],['Règles du jeu','help42()'],['Réglages et sauvegarde','menu42()'])
+ show('Menu',entries.map(([x,f])=>btn(x+'<span>›</span>',f,'way')).join('')+'<p class=small>'+($('save').innerText||'Sauvegarde locale')+' · '+($('offline').textContent||'')+'</p>')
+}
+function todayGoal(){
+ show('Mon objectif','<h2>'+ranks[g.r]+'</h2><p>'+(g.r?tips[g.r]:'Fais installer les alertes, puis aide les magasiniers à les utiliser. La première livraison débloque plusieurs projets.')+'</p>'+aims().map(a=>'<div class=entry>'+tick(...a)+'</div>').join('')+b('Voir les dix postes','ladder()','full')+b('Revenir au bureau','closeModal()','full accent'))
+}
+function optionalTasks(){
+ let c=challenge()
+ show('Défis du mois',(g.field?fieldPanel4():'')+(c?'<h3>'+c[0]+'</h3><p>'+c[1]+' Si tu t’engages, tu gagnes 18 k$ en cas de succès ou perds 12 points de confiance en cas d’échec.</p>'+b(g.bet?'Retirer ma promesse':'Je m’engage','g.bet=!g.bet;paint();closeModal()','full',!!g.ended):g.contract?'<p>Active une synergie ce mois-ci pour tenir ta promesse.</p>':g.field?'':'<p>Aucun défi pour le moment.</p>'))
+}
+function featureStep(){
+ if(!g.r||g.ended||g.win||g.awaiting)return null
+ if(g.r===1&&!countSkills()&&!g.tools[2]&&!g.tools[3])return ['Ton premier investissement','Deux projets peuvent avancer ensemble. Équipe le planning, puis fais travailler Léa et Noé sur deux étapes différentes le même mois.','Voir le planning','firstTool()']
+ if(g.r===1&&!countSkills()&&g.tools[2])return ['Valide ton planning','Choisis un dossier en analyse et un en développement. Ils doivent avancer au même tour.','Comprendre la capacité','teach4(2)']
+ if(g.r===1&&!countSkills()&&g.tools[3])return ['Accompagne une livraison','Active la formation dans le plan quand un projet arrive à sa dernière étape.','Comprendre l’adoption','teach4(3)']
+ if(g.r===4&&!g.tools[5])return ['Prépare une relève','Le prochain palier demande de protéger une activité exposée. Commence par le premier outil de gestion des risques.','Voir le signalement','tree(5)']
+ if(g.r>=7&&grade()<g.r-6)return ['Des pratiques à renforcer','Pour progresser, chaque pilier du bureau doit atteindre le niveau '+(g.r-6)+'.','Voir les piliers','tree()']
+ return null
+}
+function firstTool(){
+ show('Planning de capacité','<h2>Qui peut travailler ce mois-ci ?</h2><p>Léa fait l’analyse et Noé le développement. Deux projets qui demandent Léa au même moment devront attendre, même si Noé est libre.</p><p>Le planning réduit le coût de tes renforts de 2 k$. Pour valider la pratique, fais avancer deux métiers différents sans suspendre de projet.</p>'+b('Acheter le planning · 8 k$','quickBuy()','full accent',g.cash<8||!!g.tools[2])+b('Choisir un autre outil','tree()','full'))
+}
+function quickBuy(){buying(2);closeModal();paint()}
+function storyShell(content,artwork=true){
+ let z=has(5)?3:g.r<3?0:g.r<7?1:3
+ return '<section class="quiet '+(g.r?'later':'early')+'">'+(artwork?art(z):'')+'<div class=story>'+content+'</div></section>'
+}
+function storyAction(label,f){return btn(label+'<span aria-hidden="true">→</span>',f,'go5')}
+function actor5(k,title,sub){return '<div class=actor5>'+portrait(k)+'<div><b>'+title+'</b><p>'+sub+'</p></div></div>'}
+function lesson5(){
+ const p=g.board[0],last=p.at>0,k=p.steps[p.at],name=experts(k)[0]?.[0]||crew[k]
+ let h='<div class=eyeline><small>Première mission</small><span>'+when()+'</span></div>'
+ if(!last){
+ h+='<h1>Évite les ruptures de stock</h1><p>L’entrepôt découvre trop tard que des pièces manquent. Ton premier projet est de créer une alerte automatique.</p>'+actor5('D',name+' · Développement','Je peux installer les alertes ce mois-ci.')+storyAction('Confier le projet à '+name,'opening5(0)')+'<div class=below5>Étape 1 sur 2　·　Installation en janvier</div>'
+ }else{
+ h+='<h1>Les alertes sont installées.</h1><p>Personne ne les utilise encore. '+name+' peut montrer aux magasiniers comment réagir quand le stock baisse.</p>'+actor5('A',name+' · Analyse','Une formation sur place améliore l’adoption.')+'<div class=pick5>'+[0,1].map(i=>btn('<span>'+(i?'Avec formation':'Mise en service simple')+'</span><b>'+(i?'5 k$ de plus':'Sans supplément')+'</b>','choose5('+i+')',firstChoice===i?'chosen5':'')).join('')+'</div><p class=effect5>'+(firstChoice?'La formation apporte 6 points de valeur en plus.':'Tu gardes les 5 k$ pour le prochain projet.')+'</p>'+storyAction('Mettre les alertes en service','opening5(1)')+'<div class=below5>Étape 2 sur 2　·　Budget disponible '+cash(g.cash)+'</div>'
+ }
+ return storyShell(h)
+}
+function choose5(i){firstChoice=i;paint()}
+function opening5(n){
+ if(g.ended||g.r||g.board[0]?.at!==n)return
+ let p=g.board[0],k=p.steps[p.at]
+ if(!cap(k))return team3()
+ g.pick=[p.id];g.focus=n?firstChoice:0
+ if(calc().why.length)return planView()
+ finishTurn()
+ if(n===1&&!g.ended)g.arrival5=true
+ paint();window.scrollTo(0,0);fx(n?790:490)
+}
+function promotion5(){
+ let l=g.log[0],p=l.launch[0]
+ return storyShell('<div class=eyeline><small>Mission accomplie</small><span>✓ 2 sur 2</span></div><h1>Ta première livraison !</h1><p>L’équipe de l’entrepôt utilise les alertes. Elles rapportent maintenant <b>'+p.tail+' points par mois</b> pendant trois mois.</p><div class=pay5><strong>+'+p.gain+' pts</strong><span>de valeur à la livraison</span></div><p>Tu deviens <b>chef de projet</b>. La direction te confie 30 k$ supplémentaires et trois nouveaux dossiers.</p>'+storyAction('Choisir mes prochains projets','arrive5()')+btn('Comprendre mon résultat','report42(true)','link'))
+}
+function arrive5(){g.arrival5=false;paint();window.scrollTo(0,0)}
+function stepText(p){
+ if(p.raw)return 'Besoin à clarifier'
+ if(blocked(p))return 'En attente d’un autre projet'
+ let k=p.steps[p.at],team=experts(k).map(x=>x[0])
+ return (team.length===1?team[0]+' · ':'')+roles[k]+' · '+(p.at?'étape '+(p.at+1)+'/'+p.steps.length:p.steps.length+' mois')
+}
+function row5(p){
+ let picked=g.pick.includes(p.id),info=p.raw||blocked(p),k=p.steps[p.at]
+ let verb=p.raw?'Étudier':blocked(p)?'Pourquoi ?':picked?'✓ Retenu':p.at?'Reprendre':'Choisir'
+ return '<article class="job5 '+(picked?'yes5':'')+'"><div>'+btn(p.name,'file42('+p.id+')','name5')+'<p>'+stepText(p)+'</p><p class=dim>'+(p.must?'Obligatoire · ':'')+(p.at&&!picked?'En pause · ':'')+(p.axis===alertAxis()?'Panne · ':'')+(info?'':p.gain+' pts · ')+dateAt(p.due)+'</p></div>'+btn(verb,'pick42('+p.id+')','select5')+'</article>'
+}
+function simple5(t){
+ let urgent=g.board.find(p=>p.creep)
+ let blocker=g.ended?['Mandat terminé',g.ended,'Voir le bilan','report42(true)']:g.awaiting?['Le conseil t’attend','Prépare ton plan annuel pour terminer la carrière.','Présenter mon plan','board4()']:g.request!=null?['Une décision à prendre','La direction demande de donner la priorité à un projet.','Écouter la direction','council3()']:urgent?['Le périmètre change',urgent.name+' demande une interface supplémentaire.','Décider de la suite','issue3()']:null
+ if(blocker)return storyShell('<small>'+when()+'</small><h1>'+blocker[0]+'</h1><p>'+blocker[1]+'</p>'+storyAction(blocker[2],blocker[3]))
+ if(!g.r)return lesson5()
+ if(g.arrival5&&g.m===3&&g.log[0]?.launch?.length)return promotion5()
+ let over=Object.keys(t.used).find(k=>t.used[k]>cap(k)),n=g.pick.length,able=n||g.studies?.length
+ let message=over?roles[over]+' en surcharge. Retire un dossier ou ajoute un renfort.':!n&&g.r===1?'Léa et Noé peuvent avancer ensemble si tu choisis un projet en analyse et un en développement.':!n?'Choisis les dossiers qui avanceront ce mois-ci. Touche un titre pour voir les détails.':g.r===1&&n===1?'Tu peux choisir un deuxième projet si l’autre métier est libre.':n+' dossier'+(n>1?'s':'')+' au programme. Vérifie le coût avant de terminer le mois.'
+ if(g.r>1&&!over&&!n)message='Priorité du mois · '+themes[axis()]+'. '+(g.r===2?'Sam peut prendre une étape d’architecture.':g.board.some(p=>p.raw)?'Étudie une demande pour connaître son coût.':'Choisis les projets qui avanceront ce mois-ci.')
+ if(!over&&g.board.some(p=>p.at&&!g.pick.includes(p.id)))message='Un projet commencé va rester en pause. Chaque pause coûte 3 k$ et 3 points de confiance.'
+ let h='<div class=eyeline><small>'+when()+'</small>'+btn('Objectif · '+g.points+'/'+targets[g.r]+' pts','todayGoal()','link')+'</div><h1>'+(over?'Libère une place':n?'Ton plan du mois':'Quels projets lancer ?')+'</h1><p aria-live=polite>'+message+'</p>'
+ h+='<div class=load5>'+Object.keys(g.team).filter(k=>g.team[k]).map(k=>btn(roles[k]+' <b>'+t.used[k]+'/'+cap(k)+'</b>','staffView()',t.used[k]>cap(k)?'red':'' )).join('')+'</div>'
+ let feature=featureStep()
+ if(g.r>1)h+='<div class="row small"><span>Budget '+cash(g.cash)+'</span><span>Confiance '+g.trust+' %</span>'+btn('Équipe ↗','team3()','link')+'</div>'
+ if(feature&&g.r>1)h+=btn(feature[0]+'　↗',feature[3],'link')
+ h+=g.board.map(row5).join('')
+ if(g.r===1&&feature&&!g.tools[2]&&!g.tools[3])h+=btn('Débloquer le planning · 8 k$ →','firstTool()','link')
+ if(able)h+='<div class=next5>'+storyAction(over?'Gérer les renforts':'Vérifier mon plan',over?'staffView()':'review5()')+'</div>'
+ if(feature&&g.r===1&&(g.tools[2]||g.tools[3]))h+='<div class=tip5><b>'+feature[0]+'</b><p>'+feature[1]+'</p>'+btn(feature[2]+' ↗',feature[3],'link')+'</div>'
+ if(g.r>1)h+='<div class=footline>'+btn('Piliers','tree()','link')+btn('Mentor','mentor4()','link')+(challenge()||g.field||g.contract?btn('Défis','optionalTasks()','link'):'')+'</div>'
+ if(g.r>=4&&alertAxis()>=0)h=h.replace('<h1>','<div class="note alert">Panne annoncée · '+themes[alertAxis()]+'</div><h1>')
+ return storyShell(h,false)
+}
+function review5(){
+ if(g.r>=4||g.ended||g.studies?.length)return planView()
+ let t=calc(),delivers=t.launch.length>0
+ let header=activeProjects().map(p=>'<div class=entry><b>'+p.name+'</b><p>'+roles[p.steps[p.at]]+(p.at+1===p.steps.length?' · livraison ce mois-ci':' · encore '+(p.steps.length-p.at-1)+' mois après cette étape')+'</p></div>').join('')
+ let warning=t.why.concat(t.lines.filter(x=>x.includes('pause'))).join(' ')
+ show('Ton plan de '+when().split(' ')[0].toLowerCase(),header+(delivers?b(g.focus===1?'✓ Retirer la formation':'Former les utilisateurs · 5 k$','g.focus=g.focus===1?0:1;paint();review5()','full'):'')+line('Budget actuel',cash(g.cash))+line('Dépenses',cash(t.cost))+line('Dotation et crédits','+'+cash(t.funding+t.refund))+line('Solde prévu hors primes',cash(g.cash+t.delta))+(warning?'<div class="note alert">'+warning+'</div>':'')+(t.why.length?'':storyAction('Terminer le mois','close42()'))+btn('Modifier mes choix','closeModal()','link'))
+}
+function recap5(l){
+ let feature=featureStep(),pick=l.mentor?.find(e=>!e.ok)||l.mentor?.[0]
+ let h='<small>'+dateAt(l.m)+'</small><h2 class=big>'+(l.promotion?'Promotion · '+ranks[g.r]:l.launch.length?'+'+l.pts+' points de valeur':'Mois terminé')+'</h2>'
+ h+='<p>'+(l.launch.length?l.launch.map(p=>p.name).join(', ')+' · mise en service réussie.':'Ton équipe a avancé. Les étapes en cours sont déjà prévues pour le mois suivant.')+'</p>'
+ h+=line('Budget disponible',cash(g.cash))+line('Confiance',g.trust+' %')
+ let notice=l.lines.find(x=>/retard|pression|nouvelle|périmètre|démissionne|fatigue|écart|Panne|clôture|maîtrisé/i.test(x))
+ h+='<div class=tip5><b>'+ (feature?feature[0]:'À retenir')+'</b><p>'+(feature?feature[1]:l.promotion?tips[g.r]:notice||pick?.label||tips[g.r])+'</p></div>'
+ show('Bilan du mois',h+storyAction(feature?feature[2]:'Préparer le mois suivant',feature?feature[3]:'closeModal()')+btn('Bilan complet et mentor','report42(true)','link')+(feature?btn('Retour au bureau','closeModal()','link'):''))
+}
+function paint(){
+ stop3();enrich()
+ let root=document.querySelector('body')
+ root.className=fullDesk?'expanded5':'guided5'
+ document.querySelector('nav .actions').innerHTML=btn('Menu ☰','simpleMenu()')
+ if(fullDesk)return detailedPaint()
+ $('top').innerHTML='';$('right').innerHTML='';$('mobile').innerHTML=''
+ $('left').innerHTML=simple5(calc());saveCareer()
+}
+
+function detailedPaint(){
  let t=calc(),a=alertAxis(),z=has(5)?3:g.r<3?0:g.r<7?1:3
  $('top').innerHTML='<div class=title><div><small>Palier '+(g.r+1)+' / 10 · '+ranks[g.r]+'</small><h1>'+scopes[g.r]+'</h1></div><b class=date>'+dateAt(g.m)+'</b></div>'
  let task=g.ended?'Mandat perdu · '+g.ended:g.m===1?'Sélectionne « Lancer », puis 1× pour voir ton équipe travailler. Le plan permet aussi de jouer mois par mois.':g.m===2?'Léa prend le relais automatiquement. Ouvre le plan pour choisir comment accompagner la livraison.':g.r>=4&&!g.levels[5]&&!g.tools[5]?'Investis dans Risques, puis protège une étape exposée pendant une alerte.':g.r===1&&!countSkills()?'Ouvre Piliers et équipe une pratique. Prouve-la pour débloquer ta prochaine promotion.':a>=0?'Panne annoncée · '+themes[a]+'. Protège cet axe ou décale le travail.':tips[g.r]
@@ -584,8 +751,9 @@ function close42(){
  if(g.ended||calc().why.length)return
  next3()
 }
-function report42(){
+function report42(all=false){
  let l=g.log[0]
+ if(!all&&!fullDesk&&l&&!g.ended&&!l.invite&&!l.win&&!g.awaiting)return recap5(l)
  if(g.ended)return show('Mandat perdu','<h2>'+g.ended+'</h2><p>'+((l&&l.lines.join(' · '))||'')+'</p><p>Reviens au début du palier pour essayer un autre arbitrage.</p>'+b('Reprendre le palier','restore42()','full accent'))
  if(!l)return help42()
  let h=(l.promotion?'<div class="note pos"><small>Promotion · +30 k$</small><h2>'+ranks[g.r]+'</h2><p>'+tips[g.r]+'</p></div>':'')+(l.win?'<h2>Le conseil valide ton mandat !</h2><p>Continue en mode libre pour atteindre les 30 maîtrises.</p>':'')
@@ -604,7 +772,7 @@ function report42(){
 function museum(){
  show('Impacts · '+g.total+' pts','<p>'+g.products.length+' produits lancés. Record de livraisons consécutives · '+g.best+' mois. Chaque produit finance une partie du prochain et aide les projets du même axe pendant trois mois.</p>'+g.products.slice().reverse().map(p=>'<div class=entry><small>'+dateAt(p.m)+' · '+themes[p.axis]+'</small><h3>'+p.name+'</h3><p>Livraison +'+p.gain+' pts · '+(p.m+3>=g.m?'+'+p.tail+' pts/mois jusqu’en '+dateAt(p.m+3):'Gains suivis pendant trois mois')+'</p>'+rating3(p)+'</div>').join('')+'<h3>Journal</h3>'+g.log.map(l=>'<details><summary>'+dateAt(l.m)+' · +'+l.pts+' pts · '+signed(l.delta)+' k$</summary>'+l.lines.join('<br>')+'</details>').join(''))
 }
-function restore42(){g=copy(safe||begin());closeModal();paint()}
+function restore42(){firstChoice=0;g=copy(safe||begin());closeModal();paint()}
 function help42(){
  show('Guide de carrière',b('Mon parcours et mon mentor','mentor4()','full accent')+b('Guide des commandes','news3()','full')+art(g.r<3?0:g.r<7?1:3)+'<h2 class=big>Ateliers Rive-Nord</h2><p>'+tips[g.r]+'</p><div class=note>1. Choisis les dossiers sur le bureau.<br>2. Ouvre ton plan et vérifie les métiers disponibles.<br>3. Clôture le mois. Les étapes suivantes sont automatiquement affectées.</div>'+b('Voir mes objectifs','ladder()','full accent')+b('Ouvrir les six piliers','tree()','full')+'<details open><summary>Comment progresser ?</summary><p>Remplis chaque objectif du palier. L’axe prioritaire change tous les trois mois, puis tous les deux. Un même axe peut cumuler alignement et synergie. Le montant sur le bouton inclut les frais de lancement et 3 k$ par étape travaillée.</p><p>Deux mois de suite avec une livraison déclenchent une prime croissante, plafonnée à 8 k$. Dès le palier 4, le comité retire 2 points de confiance par mois, puis 2 de plus par mois après cinq mois au même poste. Chaque livraison rend les frais de lancement plus 5 k$. Une pause coûte 3 k$ et 3 points de confiance. Un retard sur un projet lancé coûte 8 points. Une obligation manquée, un budget négatif ou une confiance sous 35 % entraînent la perte du mandat.</p></details><details><summary>Cycle et principes du portefeuille</summary><p>Le portefeuille regroupe des initiatives au service de la stratégie. Un projet livre un changement, un programme coordonne des projets liés, les opérations réalisent les gains. Le comité fixe les priorités et le gestionnaire arbitre les moyens.</p><p>Initiation, planification, exécution et optimisation se répètent. Surveille le plan et les résultats tout au long du cycle.</p></details>'+b('Options et version classique','menu42()','full'))
 }
@@ -812,7 +980,7 @@ function floor3(t){
  return '<div id=motion class=floor3>'+chars+'</div><div class=pilot3><div id=runner>'+controls3()+'</div><div class=row>'+btn('Équipe','team3()','link')+btn('Bureau +','officeShop()','link')+btn('Parcours','mentor4()','link')+btn('Journal','report42()','link')+'<small>'+g.careerXP+' XP · ★ '+g.renown+'</small></div></div>'
 }
 function news3(){
- show('Bureau 42 · Commandes','<h2>Ton équipe garde le cap</h2><p>Les projets actifs continuent automatiquement. Sélectionne une vitesse pour faire avancer le calendrier ou utilise le plan pour clôturer un seul mois. Ouvrir un dossier met le jeu en pause.</p><div class=note>Une livraison, un incident ou un conflit de capacité arrête le temps. Ton équipe conserve le travail prévu. Clique sur « ✓ Affecté » pour suspendre un dossier.</div><p>Consulte Équipe pour former et ménager tes collègues. Bureau + ouvre les investissements. Chaque tranche de 500 XP rapporte 8 k$ et chaque tranche de 20 étoiles donne 5 points de confiance. Dès le palier 4, étudie les demandes incertaines avant de les approuver.</p>'+b('Découvrir mon bureau','closeModal()','full accent'))
+ show('Bureau 42 · Commandes','<h2>Ton équipe garde le cap</h2><p>Les projets actifs continuent automatiquement. Dans la vue guidée, choisis les projets puis vérifie ton plan. Les vitesses sont disponibles dans Menu → Vue détaillée. Ouvrir un dossier met le jeu en pause.</p><div class=note>Une livraison, un incident ou un conflit de capacité arrête le temps. Ton équipe conserve le travail prévu. Clique sur « ✓ Affecté » pour suspendre un dossier.</div><p>Consulte Équipe pour former et ménager tes collègues. Bureau + ouvre les investissements. Chaque tranche de 500 XP rapporte 8 k$ et chaque tranche de 20 étoiles donne 5 points de confiance. Dès le palier 4, étudie les demandes incertaines avant de les approuver.</p>'+b('Découvrir mon bureau','closeModal()','full accent'))
 }
 function council3(){
  let p=g.board.find(x=>x.id===g.request)
@@ -1078,18 +1246,8 @@ function boot42(){
  let classic=false
  try{classic=localStorage.getItem('bureau42.mode')==='classic'}catch{}
  if(classic){render();if(!seen){seen=true;storeGame();brief()}else if(s.status!=='play')showReport();return}
- document.querySelector('nav .actions').innerHTML=btn('Piliers','tree()')+btn('Guide','help42()')+btn('•••','menu42()')
+ g.started=true;g.v3=true;g.v4=true;firstChoice=g.focus===1?1:0
  paint()
- if(g.ended)report42()
- else if(g.m>1&&!g.v3){g.v3=true;saveCareer();news3()}
- else if(g.started&&!g.v4||g.m>1&&!g.v4){
- g.v4=true;saveCareer()
- show('Bureau 42 · V4','<h2>Ton mentor rejoint le bureau</h2><p>Tes projets, tes outils et ton équipe sont conservés. Ta progression personnelle commence avec les décisions prises à partir de maintenant.</p><p>Après une clôture, le mentor explique tes résultats. Le bouton Parcours compare tes acquis à la maturité du bureau. Au palier 10, le conseil te confie deux arbitrages à 10 M$.</p>'+b('Reprendre ma carrière','closeModal()','full accent')+b('Voir mon parcours','mentor4()','full'))
- }
- else if(g.m===1&&!g.started){
- g.started=true;g.v3=true;g.v4=true;saveCareer()
- show('Bureau 42 · Tycoon V4',art(0)+'<div class=entry><small>01 / 10　·　Chef de projet junior</small><h2 class=big>Ton premier contrat</h2><p>Les pièces manquent à l’entrepôt. Noé peut installer des alertes ce mois-ci. Léa formera les équipes le mois suivant.</p></div><div class=entry><b>Le défi · 10 points de valeur</b><p>Tu commences avec 65 k$. Après ta première livraison, tu pourras recruter et investir dans deux des six piliers.</p></div>'+b('Commencer le tutoriel →','closeModal()','full accent')+b('Reprendre la version classique',"switch42('classic')",'full'))
- }
 }
 boot42()
 

@@ -1,4 +1,4 @@
-const prefix='bureau42-'+self.registration.scope+'-', version=prefix+'ios-05'
+const prefix='bureau42-'+self.registration.scope+'-', version=prefix+'ios-06'
 const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','office.jpg'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
