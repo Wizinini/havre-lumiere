@@ -6,7 +6,7 @@
 @media(max-width:760px){body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.layout{display:flex;flex-direction:column}.left,.right{width:100%}.right{position:static}.wrap{padding:0 11px}nav{height:58px;gap:4px}.brand{font-size:17px;gap:3px}.brand img{width:37px}nav button{padding:8px 5px;font-size:12px;min-height:44px}nav .actions{gap:2px}.title{margin:14px 0 11px}.title small{font-size:9px;letter-spacing:.6px}h1{font-size:20px}.date{font-size:13px}.timeline i{width:14px;height:5px}.office .strip{font-size:12px;padding:9px;gap:6px}.strip button{font-size:12px}.art{aspect-ratio:3.34}.art img{width:152%;left:-23%}.toolbar{margin:15px 0 8px}.filters{gap:10px}.filters button{min-height:39px;font-size:12px}.toolbar h2{font-size:18px}.ticket{display:block;padding:13px}.ticket .flow{margin:7px 0 4px}.ticket .meta{gap:9px}.ticket h3 button{font-size:17px}.ticket p{font-size:13px}.ticket .rowMobile{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:10px}.btn{min-height:43px}.paper,.office{box-shadow:2px 3px 0 #182038}.task{margin-top:11px}.pair{grid-template-columns:1fr}.kpi strong{font-size:20px}.body{padding:16px}dialog .bar{padding:9px 12px}dialog .bar button{min-height:44px;min-width:44px}dialog h2{font-size:19px}#mobile{position:fixed;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;bottom:0;left:0;right:0;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:#182038;color:#fffbeb;box-shadow:0 -3px 16px #1112}#mobile .btn{font-size:13px}#mobile .mono{font-size:12px}#mobile .tiny{font-size:11px;color:#f0d5b8}#mobile button{text-align:left}.footer{padding-bottom:12px}.noMobile{display:none}.link{min-height:37px}.big{font-size:25px}.right .section{padding:17px}.office .lamp{font-size:10px}body:has(dialog[open]){overflow:hidden}}
 @media(min-width:761px){.rowMobile{text-align:right}.rowMobile .link{display:block;margin:9px auto 0}.onlyMobile{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+.branch{display:flex;justify-content:space-between;align-items:center;width:100%;gap:5px;text-align:left;padding:7px 0}.branch span+span{font-size:12px;white-space:nowrap;color:var(--green)}.reward{background:#182038;color:#fff6e2;padding:17px;border-radius:4px;margin:12px 0}.reward h2{color:#94f0bd;font-size:38px}@media(prefers-reduced-motion:no-preference){.reward h2{animation:pop .45s ease-out}@keyframes pop{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:none}}}.section .entry{font-size:14px}.branch .mono{letter-spacing:0}.entry .actions{margin-top:10px}</style></head>
 <body><header><nav class=wrap><div class=brand><img alt="" src="./icon-180.png">BUREAU 42 <small>Portfolio Tycoon</small></div><div class=actions><button onclick="calendarView()">Planning</button><button onclick="guide()">Guide</button><button onclick="options()" aria-label="Options et sauvegarde">•••</button></div></nav></header>
 <main class=wrap><div id=top></div><div class=layout><div class=left id=left></div><aside class=right id=right></aside></div><div class=footer><span id=save></span><button onclick="options()">Sauvegarde et installation</button><span id=offline></span></div></main><div id=mobile></div>
 <dialog id=box><div class=bar><h2 id=caption></h2><button aria-label="Fermer" onclick="closeModal()">×</button></div><div id=inside class=body></div></dialog>
@@ -262,13 +262,332 @@ function afterReport(){closeModal();if(incident())decide()}
 function up(id){promote(id);render();brief()}
 function retry(){s=fresh(s.level,s.history,s.perks);report=null;alternate=null;plan=emptyPlan();filter='all';render();brief()}
 function newAsk(){show('Nouvelle carrière ?','<p>Cette action remplacera ta carrière actuelle.</p>'+b('Recommencer au premier mandat','s=fresh();retry()','full')+b('Annuler','closeModal()','full'))}
-function options(){show('Bureau 42','<p>Sur iPhone, ouvre le jeu dans Safari puis Partager → Sur l’écran d’accueil. Lance une fois le jeu installé avec Internet.</p><p class=small>'+$('offline').innerText+'</p>'+b(mute?'Activer le son':'Couper le son','mute=!mute;fx();storeGame();options()','full')+b('Exporter ma carrière','exportGame()','full')+'<p>Importer une sauvegarde Bureau 42</p><input type=file accept=".json,application/json" onchange="importGame(this.files[0])"><p id=error></p>'+b('Recommencer ce mandat','retryAsk()','full')+b('Nouvelle carrière','newAsk()','full'))}
+function options(){show('Bureau 42',b('Jouer à la carrière Tycoon',"switch42('career')",'full accent')+'<p>Sur iPhone, ouvre le jeu dans Safari puis Partager → Sur l’écran d’accueil. Lance une fois le jeu installé avec Internet.</p><p class=small>'+$('offline').innerText+'</p>'+b(mute?'Activer le son':'Couper le son','mute=!mute;fx();storeGame();options()','full')+b('Exporter ma carrière','exportGame()','full')+'<p>Importer une sauvegarde Bureau 42</p><input type=file accept=".json,application/json" onchange="importGame(this.files[0])"><p id=error></p>'+b('Recommencer ce mandat','retryAsk()','full')+b('Nouvelle carrière','newAsk()','full'))}
 function retryAsk(){show('Rejouer les six mois ?','<p>Seul ton mandat en cours sera réinitialisé.</p>'+b('Confirmer','retry()','full')+b('Annuler','closeModal()','full'))}
 async function exportGame(){let file=new File([JSON.stringify({s,plan,report,alternate})],'Bureau42-Mandat'+(s.level+1)+'.json',{type:'application/json'});try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}let a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(file);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function importGame(f){if(!f)return;let old={s,plan,report,alternate}
 try{let x=JSON.parse(await f.text());if(/[<>]/.test(JSON.stringify(x))||!catalog[x.s.level]||x.s.work.length!==catalog[x.s.level].length||!months[x.s.month-1]||!['play','won','lost','champion'].includes(x.s.status)||!Array.isArray(x.s.log)||!x.plan.ids.every(i=>Number.isInteger(i)&&i>=0&&i<x.s.work.length))throw Error()
 if(!confirm('Remplacer la partie en cours ?'))return;s=x.s;plan=x.plan;report=x.report||null;alternate=x.alternate||null;filter='all';simulate();render();closeModal()}catch{({s,plan,report,alternate}=old);$('error').innerText='Sauvegarde incompatible.'}}
-render()
-if(!seen){seen=true;storeGame();brief()}else if(s.status!=='play')showReport()
+const careerKey='bureau42.tycoon.2'
+const ranks=['Chef de projet junior','Chef de projet','Chef de projet senior','Coordonnateur de portefeuille','Gestionnaire junior','Gestionnaire de portefeuille','Gestionnaire senior','Directeur de portefeuille','Directeur TI','DSI']
+const scopes=['Ton premier outil','Deux équipes, un budget','Le goulot d’étranglement','Le guichet unique','Les dépendances','La parole donnée','Les prévisions','Le risque partagé','Le virage stratégique','Le conseil de direction']
+const themes=['Usine','Clients','Conformité']
+const skill=[
+ ['Stratégie','Objectifs|Alignement|Feuille de route|Scénarios|Transformation','Livrer dans l’axe du mois','Chaque rang ajoute 2 points aux lancements alignés.','Un portail très rentable peut attendre si la priorité est la continuité en usine.'],
+ ['Gouvernance','Validation|Guichet unique|Priorisation|Comité|Délégation','Livrer au plus tard à la date prévue','Chaque rang récupère 1 k$ par engagement tenu.','Réserve une place pour les obligations avant de comparer les gains commerciaux.'],
+ ['Capacité','Affectations|Disponibilité|Compétences|Plan de charge|Optimisation','Mobiliser au moins deux métiers distincts sans pause','Chaque rang réduit de 2 k$ le prix d’un renfort.','Trois développeurs libres ne remplacent pas un architecte. Regarde les étapes du mois suivant.'],
+ ['Engagement','Communication|Identification|Cartographie|Adoption|Coalitions','Accompagner une mise en service','Chaque rang ajoute 1 point de confiance par adoption accompagnée.','Livrer un ERP sans préparer les contremaîtres fragilise les gains.'],
+ ['Valeur','Coûts|Mesure|Dossier d’affaires|Bénéfices|Optimisation','Réaliser au moins 12 points dans le mois','Chaque rang augmente de 1 le gain mensuel des futures mises en service pendant trois mois.','Observe les heures de ressaisie évitées après la livraison. Le budget dépensé ne mesure pas ce résultat.'],
+ ['Risques','Signalement|Identification|Registre|Concentration|Tolérance','Protéger un chantier exposé lors d’une alerte','Chaque rang réduit de 1 k$ le coût d’une protection.','Deux projets du même domaine peuvent dépendre du même fournisseur. Une seule panne les touche ensemble.']
+]
+const pools=[
+ ['Alertes de stock','Inventaire mobile','Contrôle qualité','Ordres de travail','Maintenance prédictive','Plan de relève','Robotisation','Jumeau numérique'],
+ ['Portail clients','Suivi des colis','Commandes express','Service mobile','Devis instantanés','Facturation intégrée','Contrats connectés','Réseau partenaires'],
+ ['Audit des accès','Dossier douanier','Traçabilité des pièces','Archives légales','Registre carbone','Identités TI','Certification usine','Conformité export']]
+const unlock=[2,3,1,1,2,4],costTier=[8,13,19,26,36]
+const people={A:['Léa','Maude','Hugo'],D:['Noé','Jade','Malik'],X:['Sam','Iris','Louis']}
+const targets=[10,32,54,80,105,125,165,198,240,290]
+const tips=[
+ 'Lance les alertes avec Noé. Le mois suivant, Léa aidera l’entrepôt à les adopter. Le produit devient alors utile.',
+ 'Deux dossiers peuvent avancer ensemble si leurs étapes sollicitent des métiers différents. Accompagne une livraison pour augmenter ses gains.',
+ 'Sam rejoint le bureau. Surveille les X dans le planning. En cas de conflit, déplace un projet ou prends un renfort.',
+ 'De nouvelles demandes arrivent. Qualifie les dossiers avant de les accepter. Un refus précoce ne te coûte rien.',
+ 'Les extensions attendent un premier produit du même axe. Protège les projets exposés en mois d’alerte.',
+ 'Une obligation arrive à chaque promotion. Son échéance est ferme. Prépare le sponsor pour conserver sa confiance.',
+ 'Annonce la dépense du mois avant de clôturer. La direction compare ta prévision aux dépenses après incident.',
+ 'Une panne peut frapper plusieurs chantiers à la fois. Une priorité de protection couvre tout le domaine exposé.',
+ 'L’axe du comité change plus vite. Vérifie la cible du mois de livraison et compose ton portefeuille en conséquence.',
+ 'Le conseil exige des résultats dans les trois axes et trois pratiques maîtrisées par domaine. Tu peux ensuite continuer en mode libre.'
+]
+function begin(){
+ return {r:0,m:1,start:1,cash:65,trust:65,score:0,points:0,team:{A:1,D:1,X:0},xp:{A:0,D:0,X:0},levels:skill.map(()=>0),tools:skill.map(()=>0),proof:skill.map(()=>0),products:[],board:[{id:0,name:pools[0][0],axis:0,steps:'DA',at:0,due:3,cost:9,gain:10}],seq:0,counts:[1,0,0],log:[],focus:0,pick:[],temp:'',forecast:null,ended:'',total:0,win:false,qualified:0,contract:false,streak:0,best:0}
+}
+let g=begin(),safe=null,lastPage=false
+try{let save=JSON.parse(localStorage.getItem(careerKey));if(save){g=save.g;safe=save.safe}}catch{}
+const axis=(m=g.m)=>Math.floor((m-1)/(g.r>=8?2:3))%3
+const alertAxis=()=>g.r>=4&&g.m%2===0?(Math.floor(g.m/2)+1)%3:-1
+const blocked=p=>p.dep&&!g.products.some(x=>x.axis===p.axis&&x.m>=p.dep)
+const current=()=>g.products.filter(p=>p.m>=g.start)
+const countSkills=()=>g.levels.reduce((a,v)=>a+v,0)
+const grade=()=>Math.min(...g.levels)
+const cap=k=>g.team[k]+Number(g.temp===k)
+const fee=()=>12-2*g.tools[2]
+const wage=()=>4+Object.values(g.team).reduce((a,n)=>a+n,0)*2
+const activeProjects=()=>g.board.filter(p=>g.pick.includes(p.id))
+function offer(must=false){
+ const id=++g.seq,a=must?2:(id+Math.floor(id/4))%3,n=g.counts[a]++,late=g.r>=2,heavy=late&&id%3===0
+ let steps=must?'XA':heavy?'XDA':(late&&id%4===1?'DX':id%2?'AD':'DA')
+ if(g.r>=6&&heavy)steps='AXDA'
+ let p={id,axis:a,name:pools[a][n%8]+(n>=8?' · Site '+(1+Math.floor(n/8)):''),steps,at:0,cost:6+steps.length*3+id%4,gain:9+g.r+id%5+(heavy?10:0),due:g.m+steps.length+(must?0:1),must,dep:!must&&g.r>=4&&id%4===0&&g.board.some(x=>x.axis===a&&!x.dep)?g.m:0,raw:!must&&g.r>=3}
+ if(p.dep){p.gain+=14;p.due+=2;p.name+=' +'}
+ g.board.push(p)
+}
+function refill(promotion=false){
+ if(!g.r)return
+ if(promotion&&g.r>=5)offer(true)
+ const size=Math.min(7,g.r+2)
+ while(g.board.length<size)offer()
+ if(g.board.every(blocked))offer()
+}
+function aims(){
+ const d=current(),a=[]
+ const goal=(ok,t)=>a.push([ok,t])
+ goal(g.points>=targets[g.r],Math.min(g.points,targets[g.r])+'/'+targets[g.r]+' pts de valeur')
+ let need=[1,2,2,3,3,3,4,4,5,6][g.r]
+ goal(d.length>=need,d.length+'/'+need+' produits lancés')
+ if(g.r===1)goal(countSkills()>=1,'Maîtriser une pratique')
+ if(g.r===2)goal(d.some(p=>p.x),'Livrer un projet avec architecte')
+ if(g.r===3)goal(g.qualified>=2,'Qualifier deux demandes')
+ if(g.r===4)goal(g.levels[5]>=1,'Maîtriser le signalement des risques')
+ if(g.r>=5)goal(!g.board.some(p=>p.must),'Honorer les obligations')
+ if(g.r===5)goal(g.trust>=60,'Confiance ≥ 60 %')
+ if(g.r===6)goal(g.log.some(l=>l.m>=g.start&&l.hit),'Prévoir à ±3 k$ près')
+ if(g.r===7)goal(grade()>=1,'Maîtriser chaque domaine au niveau 1')
+ if(g.r>=8){goal(new Set(d.map(p=>p.axis)).size===3,'Servir les trois axes');goal(grade()>=g.r-6,'Chaque domaine au niveau '+(g.r-6))}
+ return a
+}
+function challenge(){
+ if(g.r<1||g.m%3!==0)return null
+ let missions=[
+ ['Double lancement','Mettre deux produits en service ce mois-ci.',l=>l.length>=2],
+ ['Priorité du comité','Livrer dans l’axe '+themes[axis()]+' ce mois-ci.',l=>l.some(p=>p.axis===axis())],
+ ['Effet de réseau','Activer une synergie dans les deux prochains mois.',l=>l.some(p=>p.detail.includes('Synergie'))],
+ ['Adoption express','Accompagner au moins une livraison ce mois-ci.',l=>l.some(p=>p.detail.includes('Adoption'))]]
+ return missions[(g.m/3-1)%4]
+}
+function calc(){
+ const used={A:0,D:0,X:0},picked=activeProjects(),why=[],lines=[],launch=[],proof=skill.map(()=>false)
+ let cost=wage()+(g.temp?fee():0)+(g.focus===1?5:g.focus===2?6-g.tools[5]:0),dc=0,pts=0,refund=0,pauses=0
+ let exposed=g.products.filter(p=>g.m-p.m<=3&&p.axis===alertAxis())
+ let outage=g.r>=7&&exposed.length>=2
+ for(let p of g.products)if(g.m-p.m<=3&&!(outage&&p.axis===alertAxis()&&g.focus!==2))pts+=p.tail
+ if(outage){
+ let loss=exposed.reduce((n,p)=>n+p.tail,0)
+ if(g.focus===2){proof[5]=true;lines.push('Relève réussie · '+loss+' pts préservés.')}
+ else lines.push('Panne commune · '+exposed.length+' produits en arrêt, −'+loss+' pts ce mois.')
+ }
+ let tail=pts
+ for(let p of g.board){
+ if(!picked.includes(p)){if(p.at){dc-=3;cost+=3;pauses++}continue}
+ let k=p.steps[p.at];used[k]++
+ cost+=(p.at?0:p.cost)+3
+ if(p.axis===alertAxis()){
+ if(g.focus===2)proof[5]=true
+ else{cost+=10;dc-=4;lines.push(p.name+' · panne fournisseur, −10 k$, −4 confiance.')}
+ }
+ if(p.at+1!==p.steps.length)continue
+ const aligned=p.axis===axis(),timely=g.m<=p.due,combo=g.products.some(x=>x.axis===p.axis&&g.m-x.m<=3)
+ let gain=p.gain+(aligned?5+2*g.tools[0]:0)+(combo?5:0)+(g.focus===1?6:0)
+ let recurring=Math.floor(p.gain/3)+g.tools[4]
+ launch.push({name:p.name,axis:p.axis,m:g.m,gain,tail:recurring,x:p.steps.includes('X'),detail:[aligned?'Axe +'+(5+2*g.tools[0]):'',combo?'Synergie +5':'',g.focus===1?'Adoption +6':''].filter(Boolean).join(' · ')})
+ pts+=gain;refund+=p.cost+5+(timely?g.tools[1]:0);dc+=(timely?3:0)+(g.focus===1?3+g.tools[3]:0)
+ if(aligned)proof[0]=true
+ if(timely)proof[1]=true
+ if(g.focus===1)proof[3]=true
+ }
+ if(pauses)lines.push(pauses+' pause(s) · −'+3*pauses+' k$, −'+3*pauses+' confiance.')
+ for(let k in used)if(used[k]>cap(k))why.push(roles[k]+' · '+used[k]+' étapes pour '+cap(k)+' personne(s).')
+ if(!picked.length)why.push('Affecte au moins une personne à un dossier.')
+ if(g.r>=6&&g.forecast==null)why.push('Choisis ta prévision dans le plan du mois.')
+ if(g.contract&&g.contract.due<=g.m&&!launch.some(p=>p.detail.includes('Synergie'))){dc-=12;lines.push('Synergie promise absente · −12 confiance.')}
+ if(g.focus===2&&!proof[5])lines.push('Protection sans exposition sur les chantiers choisis.')
+ proof[2]=Object.values(used).filter(Boolean).length>=2&&!pauses
+ proof[4]=pts>=12
+ let hit=g.r>=6&&Math.abs(cost-g.forecast)<=3
+ if(g.r>=6&&g.forecast!=null){dc+=hit?3:-5;lines.push('Prévision '+g.forecast+' k$ · réel '+cost+' k$ · '+(hit?'+3':'−5')+' confiance.')}
+ if(g.r>=3&&!g.win)dc-=2+Math.max(0,g.m-g.start-4)*2
+ const funding=15+Math.min(6,g.r)-Math.max(0,g.r-5)*2,delta=funding+refund-cost
+ return {used,why,lines,cost,dc,pts,proof,launch,tail,refund,funding,delta,hit}
+}
+function finishTurn(){
+ const t=calc()
+ if(t.why.length||g.ended)return
+ let report={m:g.m,r:g.r,lines:t.lines,pts:t.pts,launch:t.launch,hit:t.hit,tail:t.tail,delta:t.delta}
+ if(g.contract&&t.launch.some(p=>p.detail.includes('Synergie'))){t.delta+=18;report.lines.push('Défi réussi · +18 k$.');g.contract=false}
+ if(g.contract&&g.contract.due<=g.m)g.contract=false
+ const mission=challenge()
+ if(mission&&g.bet){
+ if(mission[2](t.launch)){t.delta+=18;report.lines.push('Défi réussi · +18 k$.')}
+ else if(mission[0]==='Effet de réseau'){g.contract={due:g.m+1};report.lines.push('Synergie promise pour le prochain mois.')}
+ else{t.dc-=12;report.lines.push('Défi manqué · −12 confiance.')}
+ }
+ g.bet=false
+ g.streak=t.launch.length?g.streak+1:0
+ g.best=Math.max(g.best,g.streak)
+ if(g.streak>=2){let bonus=Math.min(8,g.streak*2);t.delta+=bonus;report.lines.push('Série de '+g.streak+' mois avec livraison · +'+bonus+' k$.')}
+ report.delta=t.delta
+ for(let p of g.board){
+ if(g.pick.includes(p.id)){let k=p.steps[p.at++];g.xp[k]++;if(g.xp[k]%6===0){g.cash+=5;report.lines.push(crew[k]+' · expertise +1, prime de 5 k$.')}}
+ if(p.at<p.steps.length&&p.due===g.m){
+ if(p.must)g.ended='Obligation manquée · '+p.name
+ else if(p.at){t.dc-=8;report.lines.push(p.name+' en retard · −8 confiance.')}
+ else report.lines.push(p.name+' · offre expirée.')
+ }}
+ g.board=g.board.filter(p=>p.at<p.steps.length&&(p.at||p.due>g.m))
+ if(g.r>=3&&!g.win){let loss=2+Math.max(0,g.m-g.start-4)*2;report.lines.push('Pression du comité · −'+loss+' confiance.')}
+ g.products.push(...t.launch)
+ g.cash+=t.delta;g.trust=Math.min(100,g.trust+t.dc);g.points+=t.pts;g.total+=t.pts
+ report.dc=t.dc
+ t.proof.forEach((ok,i)=>{
+ if(!ok||g.r<unlock[i])return
+ g.proof[i]++
+ if(g.tools[i]>g.levels[i]){
+ g.levels[i]++;report.lines.push('★ '+skill[i][0]+' · niveau '+g.levels[i]+' maîtrisé !')
+ }})
+ g.log.unshift(report)
+ if(g.cash<0||g.trust<35)g.ended=g.cash<0?'Budget épuisé':'Confiance sous 35 %'
+ g.m++;g.pick=[];g.focus=0;g.temp='';g.forecast=null
+ let promote=!g.ended&&!g.win&&aims().every(a=>a[0])
+ if(promote){
+ if(g.r===9){g.win=true;report.win=true}
+ else{
+ g.r++;g.points=0;g.start=g.m;g.qualified=0;g.cash+=30;report.promotion=true
+ if(g.r===2)g.team.X=1
+ }}
+ refill(promote&&!g.win)
+ if(promote)safe=copy(g)
+}
+function saveCareer(){
+ try{localStorage.setItem(careerKey,JSON.stringify({g,safe}));$('save').innerText='Carrière enregistrée sur cet appareil'}catch{$('save').innerText='Sauvegarde locale indisponible'}
+}
+const cash=n=>n+' k$',dateAt=m=>['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'][(m-1)%12]+' '+(2027+Math.floor((m-1)/12)),tick=(ok,t)=>'<div class="'+(ok?'green':'')+'">'+(ok?'✓ ':'○ ')+t+'</div>',line=(x,y)=>'<div class="row entry"><span>'+x+'</span><b>'+y+'</b></div>'
+function track(n,total){return '<div class=meter><i style="width:'+Math.min(100,n/total*100)+'%"></i></div>'}
+function ladder(){
+ show('Ta carrière', '<p>Ton entreprise conserve son équipe, ses outils, ses projets, sa confiance et son budget. Chaque promotion apporte 30 k$ et une nouvelle cible de valeur.</p>'+ranks.map((x,i)=>'<div class="entry '+(i===g.r?'note pos':'')+'"><small>'+(i<g.r?'✓ ':i===g.r?'▶ ':'')+(i+1)+' / 10 · '+scopes[i]+'</small><h3>'+x+'</h3><p>'+tips[i]+'</p>'+(i===g.r?aims().map(a=>tick(...a)).join(''):'')+'</div>').join(''))
+}
+function buying(i){
+ let lv=g.tools[i]
+ if(g.r<unlock[i]||lv>=5||lv!==g.levels[i]||g.cash<costTier[lv]||g.ended)return
+ g.cash-=costTier[lv];g.tools[i]++;fx(800);paint();tree(i)
+}
+function tree(sel=-1){
+ let v=countSkills()
+ let t='<small>Maturité · '+(v/6).toFixed(1).replace('.',',')+' / 5</small>'+track(v,30)+'<p>Investis avec le budget du bureau. Pour valider un rang, réussis ensuite le geste demandé. Les niveaux sont propres au jeu.</p>'
+ let list=skill.map(([name,names,goal,power,ex],i)=>{
+ let lv=g.levels[i],active=g.tools[i]>lv,locked=g.r<unlock[i],items=names.split('|')
+ let h='<div class="entry"><button class=branch onclick="tree('+(i===sel?-1:i)+')"><span>'+name+'</span><span class=mono>'+(locked?'Palier '+(unlock[i]+1):'▰'.repeat(lv)+'▱'.repeat(5-lv)+' '+lv+'/5')+' '+(i===sel?'−':'+')+'</span></button>'
+ if(!locked&&lv<5)h+='<p class="small '+(active?'green':'')+'">'+(active?'À prouver · '+goal:'Prochain · '+items[lv]+' · '+cash(costTier[lv]))+'</p>'
+ if(sel===i)h+='<p>'+lessons[i][1]+'</p><p class=small>'+ex+'</p><div class=note>'+power+'</div>'+items.map((v,j)=>tick(j<lv,(j+1)+' · '+v+(j===lv&&active?' · équipé':''))).join('')+'<p><b>Preuve</b> · '+goal+'</p>'+(locked?'<p>Accessible au poste de '+ranks[unlock[i]]+'</p>':active||lv===5?'':b('Investir · '+cash(costTier[lv]),'buying('+i+')','full accent',g.cash<costTier[lv]||!!g.ended))
+ return h+'</div>'})
+ show('Les six piliers',t+(sel>=0?list.splice(sel,1)[0]:'')+list.join('')+b('Retour au bureau','closeModal()','full'))
+}
+function staffView(){
+ let h='<p>Une personne assure une étape par mois. Un renfort repart après le tour. Une embauche augmente les salaires de 2 k$ par mois.</p>'
+ for(let k of Object.keys(g.team)){
+ if(!g.team[k])continue
+ h+='<div class=entry><div class=people>'+portrait(k)+'<div><b>'+roles[k]+' · '+people[k].slice(0,g.team[k]).join(', ')+'</b><p class=small>Expertise '+Math.floor(g.xp[k]/6)+' · '+g.xp[k]%6+'/6 étapes avant la prime</p></div></div>'+track(g.xp[k]%6,6)+(g.r?'<div class=footline>'+b(g.temp===k?'Retirer le renfort':'Renfort '+cash(fee()),"rent(\u0027"+k+"\u0027)",g.temp===k?'ok':'')+(g.team[k]<3?b('Engager '+people[k][g.team[k]]+' · 18 k$',"hire42(\u0027"+k+"\u0027)",'',g.cash<18):'')+'</div>':'')+'</div>'
+ }
+ show('Ton équipe',h+line('Salaires mensuels',cash(wage()))+b('Retour au plan','planView()','full'))
+}
+function rent(k){if(g.ended)return;g.temp=g.temp===k?'':k;paint();staffView()}
+function hire42(k,ok=false){
+ if(g.ended||g.cash<18||g.team[k]>=3)return
+ if(!ok)return show('Embauche permanente','<p>'+people[k][g.team[k]]+' rejoint le bureau dès ce mois. Ton budget baisse de 18 k$ et les salaires passent à '+cash(wage()+2)+'/mois.</p>'+b('Signer le contrat',"hire42(\u0027"+k+"\u0027,true)",'full accent')+b('Annuler','staffView()','full'))
+ g.cash-=18;g.team[k]++;paint();staffView()
+}
+function pick42(id){
+ if(g.ended)return
+ let p=g.board.find(x=>x.id===id)
+ if(p.raw){p.raw=false;g.qualified++;paint();return file42(id)}
+ if(blocked(p))return file42(id)
+ g.pick=g.pick.includes(id)?g.pick.filter(i=>i!==id):g.pick.concat(id);fx(g.pick.includes(id)?620:330);paint()
+}
+function reject42(id){
+ let p=g.board.find(p=>p.id===id)
+ if(g.ended||p.must||g.board.length===1)return
+ g.pick=g.pick.filter(i=>i!==id);g.board=g.board.filter(p=>p.id!==id);if(g.board.every(blocked))offer();if(p.at)g.trust-=5
+ if(g.trust<35)g.ended='Confiance sous 35 %'
+ closeModal();paint()
+}
+function file42(id){
+ let p=g.board.find(x=>x.id===id),on=g.pick.includes(id)
+ show(p.name,'<small>'+themes[p.axis]+' · échéance '+dateAt(p.due)+'</small><p>'+p.steps.split('').map(k=>roles[k]).join(' → ')+'</p>'+line('Coût restant hors salaires',cash((p.at?0:p.cost)+(p.steps.length-p.at)*3))+line('Première livraison possible',dateAt(g.m+p.steps.length-p.at-1))+line('Valeur de base',p.gain+' pts')+line('Puis pendant trois mois','+'+(Math.floor(p.gain/3)+g.tools[4])+' pts/mois')+'<p>Bonus à la livraison si le comité vise cet axe (+'+(5+2*g.tools[0])+') ou si un autre produit de cet axe a été lancé dans les trois mois précédents (+5).</p>'+(blocked(p)?'<div class=note>Cette extension nécessite la livraison d’un autre produit du même axe depuis '+dateAt(p.dep)+'. Sa valeur inclut une prime de 14 points.</div>':b(on?'Retirer du plan':'Affecter · '+roles[p.steps[p.at]],'closeModal();pick42('+id+')','full accent'))+(!p.must&&g.board.length>1?b(p.at?'Abandonner · −5 confiance':'Décliner cette demande','reject42('+id+')','full'):''))
+}
+function ticket42(p){
+ let on=g.pick.includes(p.id),urgent=p.due-g.m<p.steps.length-p.at,combo=g.products.some(q=>q.axis===p.axis&&g.m-q.m<=3)
+ return '<article class="ticket '+(on?'picked':p.must?'required':p.at?'paused':'')+'"><div><div class=tag>'+themes[p.axis]+(p.must?' · OBLIGATOIRE':'')+(p.axis===alertAxis()?' · ⚠ ALERTE':'')+(combo?' · SYNERGIE':'')+'</div><h3>'+btn(p.name,p.raw?'pick42('+p.id+')':'file42('+p.id+')')+'</h3><p class="'+(urgent?'red':'dim')+'">'+(p.raw?'Demande à qualifier':blocked(p)?'Prérequis manquant':roles[p.steps[p.at]]+(p.at&&!on?' · en pause':''))+' · '+dateAt(p.due)+'</p>'+(p.raw?'':'<div class=meta>'+flow({steps:p.steps.split(''),step:p.at})+'<b class=green>+'+p.gain+' pts</b></div>')+'</div><div class=rowMobile>'+b(p.raw?'Qualifier':blocked(p)?'Prérequis':on?'✓ Affecté':(p.at?'Continuer':'Lancer')+' · '+cash(p.at?3:3+p.cost),'pick42('+p.id+')',on?'ok':g.r===0?'accent':'',!!g.ended)+(p.raw?'':btn('Dossier ↗','file42('+p.id+')','link'))+'</div></article>'
+}
+function staffLine(t){return Object.keys(g.team).filter(k=>g.team[k]).map(k=>'<span class="'+(t.used[k]>cap(k)?'red':'')+'">'+k+' '+t.used[k]+'/'+cap(k)+'</span>').join('　')}
+function goalBox(){
+ let a=aims()
+ let prize=['Renforts et embauches','Sam · architecte','Guichet de qualification','Extensions et risques','Dossiers obligatoires','Prévisions financières','Risques partagés','Priorités accélérées','Conseil de direction','Mode libre'][g.r]
+ return '<div class=section><div class=row><b>'+(g.win?'Mode libre':'Promotion')+'</b>'+btn('Carrière ↗','ladder()','link')+'</div>'+track(g.points,targets[g.r])+'<div class=entry>'+a.map(v=>tick(...v)).join('')+'</div><p class=small>'+tips[g.r]+'</p>'+(g.win?'':'<div class=note>Prochain déblocage<br><b>'+prize+'</b></div>')+'</div>'
+}
+function paint(){
+ let t=calc(),a=alertAxis(),z=g.r<3?0:g.r<7?1:3
+ $('top').innerHTML='<div class=title><div><small>Palier '+(g.r+1)+' / 10 · '+ranks[g.r]+'</small><h1>'+scopes[g.r]+'</h1></div><b class=date>'+dateAt(g.m)+'</b></div>'
+ let task=g.ended?'Mandat perdu · '+g.ended:g.m===1?'Essaie « Lancer » pour confier les alertes à Noé. Vérifie ensuite ton plan.':g.m===2?'Choisis « Continuer ». Léa mettra les alertes en service ce mois-ci.':g.r>=4&&!g.levels[5]&&!g.tools[5]?'Investis dans Risques, puis protège une étape exposée pendant une alerte.':g.r===1&&!countSkills()?'Ouvre Piliers et équipe une pratique. Prouve-la pour débloquer ta prochaine promotion.':a>=0?'Panne annoncée · '+themes[a]+'. Protège cet axe ou décale le travail.':tips[g.r]
+ let mission=challenge()
+ let challengeCard=mission?'<div class="note '+(g.bet?'pos':'')+'"><div class=row><b>Défi · '+mission[0]+'</b>'+btn(g.bet?'Retirer ma promesse':'Promettre +18 k$',"g.bet=!g.bet;paint()",'link',!!g.ended)+'</div>'+mission[1]+' Si tu t’engages et échoues, tu perds 12 points de confiance.</div>':g.contract?'<div class="note alert">Promesse · active une synergie ce mois-ci pour obtenir 18 k$ ou perdre 12 points de confiance.</div>':''
+ $('left').innerHTML='<div class=office>'+art(z).replace(/BUREAU [0-9]+ \/ 04/,'SITE '+(z===3?3:z+1)+' · '+g.products.length+' LIVRAISONS')+'<div class=strip><span><b>'+g.points+'/'+targets[g.r]+' pts</b> · Axe '+themes[axis()]+'</span>'+btn('Objectifs ↗','ladder()')+'</div></div><button class=task onclick="'+(g.ended?'report42()':g.r>=4&&!g.levels[5]&&!g.tools[5]?'tree(5)':g.r===1&&!countSkills()?'tree(2)':a>=0?'planView()':'help42()')+'"><span class=badge>'+ (g.ended?'!':'›')+'</span><div>'+task+'</div></button>'+challengeCard+'<div class=toolbar><h2>Portefeuille</h2>'+btn('Équipe ↗','staffView()','link')+btn('Impacts '+g.products.length,'museum()','link')+'</div><div class=desk>'+g.board.map(ticket42).join('')+'</div><p class=legend>A · analyse　 D · développement'+(g.r>=2?'　 X · architecture':'')+'<br>Chaque flèche représente un changement de mois.</p>'
+ $('right').innerHTML='<div class=paper><div class=section>'+summary42(t)+'<div class=entry mono>'+staffLine(t)+'</div>'+b(g.ended?'Bilan':'Préparer le mois →',g.ended?'report42()':'planView()','full accent')+'</div>'+goalBox()+'<div class=section>'+btn('Piliers · '+countSkills()+'/30','tree()','link')+track(countSkills(),30)+'</div></div>'
+ $('mobile').innerHTML=btn('<div class=mono>'+cash(g.cash)+' · '+g.trust+' % · +'+t.pts+' pts</div><div class=tiny>'+staffLine(t)+' ↗</div>','staffView()')+b(g.ended?'Bilan':'Mon plan →',g.ended?'report42()':'planView()','accent')
+ saveCareer()
+}
+function summary42(t){return '<div class=kpis>'+[['Budget',cash(g.cash),signed(t.delta)+' k$'],['Confiance',g.trust+' %',signed(t.dc)],['Valeur',g.points,'+'+t.pts+' pts']].map(([l,v,d])=>'<div class=kpi><small>'+l+'</small><strong>'+v+'</strong><span>'+d+'</span></div>').join('')+'</div>'}
+function tactic(k,v){if(g.ended)return;if(k==='forecast'&&g.forecast!==null)return;g[k]=v;paint();planView()}
+function planView(){
+ if(g.ended)return report42()
+ let t=calc(),warning=g.board.filter(p=>p.must&&p.due-g.m<p.steps.length-p.at&&!g.pick.includes(p.id)),flag=t.why.concat(warning.map(p=>'Échéance compromise · '+p.name),g.cash+t.delta<0?['Budget négatif !']:[])
+ let decisions=['Standard','Accompagner · 5 k$','Protéger · '+cash(6-g.tools[5])]
+ let forecast=g.r>=6&&g.forecast===null?'<div class=entry><b>Prévision de dépenses</b><p class=small>Vise ±3 k$ en incluant les salaires, les étapes et les incidents. Une fois annoncée, la prévision est figée pour ce mois. Une prévision précise donne 3 points de confiance, un écart excessif en coûte 5.</p><div class=actions>'+Array.from({length:5},(_,i)=>Math.max(0,Math.round((wage()+g.pick.length*9)/5)*5-20)+i*10).map(n=>b(n+' k$',"tactic('forecast',"+n+")",g.forecast===n?'ok':'')).join('')+'<input aria-label="Prévision libre en milliers de dollars" type=number min=0 max=999 placeholder="k$" style="font-size:16px;width:78px" value="'+(g.forecast??'')+'" id=estimate>'+b('Annoncer',"tactic('forecast',Number($('estimate').value))")+'</div></div>':''
+ let h=summary42(t)+'<div class=entry><div class=row><b>'+staffLine(t)+'</b>'+btn('Renforts ↗','staffView()','link')+'</div>'+activeProjects().map(p=>'<p>'+p.name+' · '+roles[p.steps[p.at]]+' · '+cash(3+(p.at?0:p.cost))+'</p>').join('')+'<p class=small>Salaires '+cash(wage())+(g.temp?' · Renfort '+cash(fee()):'')+' · Dotation +'+cash(t.funding)+'</p></div>'
+ if(g.bet&&challenge())h+='<div class=note>Promesse · '+challenge()[1]+' Bonus ou pénalité calculé à la clôture.</div>'
+ if(g.m===1)h+='<div class=note>Le lancement coûte 12 k$ et les salaires 8 k$. La dotation couvre 15 k$. Il restera 60 k$ si tu lances les alertes. Les points arrivent à la mise en service.</div>'
+ if(g.r>=7&&alertAxis()>=0)h+='<p class=small>À partir de deux produits actifs exposés, tous les gains récurrents de cet axe sont suspendus sans protection.</p>'
+ if(g.r>=1&&g.r<=2)h+='<p class=small>Une étape par membre de l’équipe. Un renfort libère une place pour ce mois.</p>'
+ if(g.r>=3&&!g.win)h+='<p class=small>Pression du comité à la clôture · −'+(2+Math.max(0,g.m-g.start-4)*2)+' confiance, déjà inclus.</p>'
+ if(g.m>1)h+='<div class=entry><b>Priorité du mois</b><p class=small>Accompagner chaque lancement donne +6 pts et +'+(3+g.tools[3])+' de confiance par produit.'+(g.r>=4?' Une protection couvre toutes les étapes exposées (sinon −10 k$ et −4 confiance par étape).':'')+'</p><div class=actions>'+decisions.slice(0,g.r>=4?3:2).map((v,i)=>b(v,"tactic('focus',"+i+")",g.focus===i?'ok':'')).join('')+'</div></div>'
+ if(g.cash+t.delta<45&&g.cash+t.delta>=0)h+='<div class=note>Réserve basse. Termine des projets avant d’investir davantage. Les frais de lancement ne sont remboursés qu’à la livraison.</div>'
+ h+=forecast+(g.r<6||g.forecast!=null?line('Dépenses du mois',cash(t.cost)):'')+line('Crédits de livraison','+'+cash(t.refund))+'<p class=small>'+t.lines.join('<br>')+'</p>'
+ show('Plan · '+dateAt(g.m),h+(flag.length?'<div class="note alert">'+flag.join('<br>')+'</div>':'')+b('Clôturer le mois →','close42()','full accent',!!t.why.length)+b('Revoir les dossiers','closeModal()','full'))
+}
+function close42(){
+ if(g.ended||calc().why.length)return
+ finishTurn();paint();window.scrollTo(0,0);fx(g.ended?150:g.log[0].promotion?950:640);report42()
+}
+function report42(){
+ let l=g.log[0]
+ if(g.ended)return show('Mandat perdu','<h2>'+g.ended+'</h2><p>'+((l&&l.lines.join(' · '))||'')+'</p><p>Reviens au début du palier pour essayer un autre arbitrage.</p>'+b('Reprendre le palier','restore42()','full accent'))
+ if(!l)return help42()
+ let h=(l.promotion?'<div class="note pos"><small>Promotion · +30 k$</small><h2>'+ranks[g.r]+'</h2><p>'+tips[g.r]+'</p></div>':'')+(l.win?'<h2>Le conseil valide ton mandat !</h2><p>Continue en mode libre pour atteindre les 30 maîtrises.</p>':'')
+ h+='<div class=reward><small>'+dateAt(l.m)+' · '+(l.launch.length?'Mise en service':'Avancement')+'</small><h2 class=big>+'+l.pts+' pts</h2><p>'+signed(l.delta)+' k$ hors primes · '+signed(l.dc)+' confiance</p></div>'
+ for(let p of l.launch)h+='<div class=entry><small>'+themes[p.axis]+' · en service</small><h3>'+p.name+'　+'+p.gain+' pts</h3><p>'+p.detail+'</p><p class=green>+'+p.tail+' pts par mois pendant 3 mois</p></div>'
+ h+='<p>Produits déjà en service · +'+l.tail+' pts</p>'+l.lines.map(t=>'<div class=note>'+t+'</div>').join('')
+ if(g.m===2)h+='<p>Noé a installé les alertes. Sans adoption, aucun gain. Affecte Léa au prochain tour pour terminer.</p>'
+ if(l.promotion)h+=goalBox()
+ let ready=skill.filter((v,i)=>g.tools[i]>g.levels[i]).map(x=>x[2])
+ if(ready.length)h+='<div class=note><b>Pratiques à démontrer</b><br>'+ready.join('<br>')+'</div>'
+ if(g.r&&countSkills()<30)h+=b('Investir dans les piliers','tree()','full')
+ show(l.win?'Carrière réussie':l.promotion?'Nouvelle responsabilité !':'Bilan du mois',h+b('Retour au bureau →','closeModal()','full accent'))
+}
+function museum(){
+ show('Impacts · '+g.total+' pts','<p>'+g.products.length+' produits lancés. Record de livraisons consécutives · '+g.best+' mois. Chaque produit finance une partie du prochain et aide les projets du même axe pendant trois mois.</p>'+g.products.slice().reverse().map(p=>'<div class=entry><small>'+dateAt(p.m)+' · '+themes[p.axis]+'</small><h3>'+p.name+'</h3><p>Livraison +'+p.gain+' pts · '+(p.m+3>=g.m?'+'+p.tail+' pts/mois jusqu’en '+dateAt(p.m+3):'Gains suivis pendant trois mois')+'</p></div>').join('')+'<h3>Journal</h3>'+g.log.map(l=>'<details><summary>'+dateAt(l.m)+' · +'+l.pts+' pts · '+signed(l.delta)+' k$</summary>'+l.lines.join('<br>')+'</details>').join(''))
+}
+function restore42(){g=copy(safe||begin());closeModal();paint()}
+function help42(){
+ show('Guide de carrière',art(g.r<3?0:g.r<7?1:3)+'<h2 class=big>Ateliers Rive-Nord</h2><p>'+tips[g.r]+'</p><div class=note>1. Choisis les dossiers sur le bureau.<br>2. Ouvre ton plan et vérifie les métiers disponibles.<br>3. Clôture le mois. Réaffecte ton équipe au tour suivant.</div>'+b('Voir mes objectifs','ladder()','full accent')+b('Ouvrir les six piliers','tree()','full')+'<details open><summary>Comment progresser ?</summary><p>Remplis chaque objectif du palier. L’axe prioritaire change tous les trois mois, puis tous les deux. Un même axe peut cumuler alignement et synergie. Le montant sur le bouton inclut les frais de lancement et 3 k$ par étape travaillée.</p><p>Deux mois de suite avec une livraison déclenchent une prime croissante, plafonnée à 8 k$. Dès le palier 4, le comité retire 2 points de confiance par mois, puis 2 de plus par mois après cinq mois au même poste. Chaque livraison rend les frais de lancement plus 5 k$. Une pause coûte 3 k$ et 3 points de confiance. Un retard sur un projet lancé coûte 8 points. Une obligation manquée, un budget négatif ou une confiance sous 35 % entraînent la perte du mandat.</p></details><details><summary>Cycle et principes du portefeuille</summary><p>Le portefeuille regroupe des initiatives au service de la stratégie. Un projet livre un changement, un programme coordonne des projets liés, les opérations réalisent les gains. Le comité fixe les priorités et le gestionnaire arbitre les moyens.</p><p>Initiation, planification, exécution et optimisation se répètent. Surveille le plan et les résultats tout au long du cycle.</p></details>'+b('Options et version classique','menu42()','full'))
+}
+function menu42(){
+ show('Bureau 42 · Carrière','<p>Deux sauvegardes indépendantes sur cet appareil. La version classique conserve tes quatre mandats et son tutoriel.</p>'+b('Revenir au jeu classique',"switch42('classic')",'full')+b('Reprendre au début du palier','ask42(false)','full')+b('Nouvelle carrière','ask42(true)','full')+b(mute?'Activer les sons':'Couper les sons','mute=!mute;fx();menu42()','full')+'<p>Sur iPhone, ouvre dans Safari et utilise Partager → Sur l’écran d’accueil.</p>')
+}
+function ask42(all){
+ show('Confirmer la reprise','<p>Tu remplaceras '+(all?'toute ta carrière Tycoon':'le palier en cours')+'. La partie classique reste intacte.</p>'+b('Confirmer',all?'safe=null;restore42()':'restore42()','full')+b('Annuler','closeModal()','full accent'))
+}
+function switch42(mode){try{localStorage.setItem('bureau42.mode',mode)}catch{}location.reload()}
+function boot42(){
+ let classic=false
+ try{classic=localStorage.getItem('bureau42.mode')==='classic'}catch{}
+ if(classic){render();if(!seen){seen=true;storeGame();brief()}else if(s.status!=='play')showReport();return}
+ document.querySelector('nav .actions').innerHTML=btn('Piliers','tree()')+btn('Guide','help42()')+btn('•••','menu42()')
+ paint()
+ if(g.ended)report42()
+ else if(g.m===1&&!g.started){
+ g.started=true;saveCareer()
+ show('Bureau 42 · Tycoon',art(0)+'<div class=entry><small>01 / 10　·　Chef de projet junior</small><h2 class=big>Ton premier contrat</h2><p>Les pièces manquent à l’entrepôt. Noé peut installer des alertes ce mois-ci. Léa formera les équipes le mois suivant.</p></div><div class=entry><b>Le défi · 10 points de valeur</b><p>Tu commences avec 65 k$. Après ta première livraison, tu pourras recruter et investir dans deux des six piliers.</p></div>'+b('Commencer le tutoriel →','closeModal()','full accent')+b('Reprendre la version classique',"switch42('classic')",'full'))
+ }
+}
+boot42()
+
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(reg=>{let c=new MessageChannel();c.port1.onmessage=e=>$('offline').textContent=e.data?'Prêt hors ligne':'Recharge le jeu en ligne';reg.active.postMessage('ready?',[c.port2])}).catch(()=>$('offline').textContent='Mode connecté')
 </script></body></html>
